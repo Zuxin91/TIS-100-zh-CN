@@ -1,0 +1,23 @@
+{
+  "name": "TIS-100 Simplified Chinese Localization",
+  "version": "1.0.0",
+  "base_game": "TIS-100 (Steam, Unity 5.1.2f1)",
+  "project": "非官方社区汉化",
+  "files": [
+    {
+      "path": "TIS-100 Reference Manual.pdf",
+      "size": 713704,
+      "sha256": "b726289364ed2995165fd50fb0c5cb180ac0b304ab65c782fa58e11355cc5e96"
+    },
+    {
+      "path": "tis100_Data/Managed/Assembly-CSharp.dll",
+      "size": 252416,
+      "sha256": "9980806336e3582df5b019baa10b9e11f7bead7462654fd9bd03c1b86f35b6c3"
+    },
+    {
+      "path": "tis100_Data/sharedassets0.assets",
+      "size": 8807504,
+      "sha256": "e8379825602ece32e3e75bce5fc1cb7f8258e51bf0e266778df8ee08eb247625"
+    }
+  ]
+}

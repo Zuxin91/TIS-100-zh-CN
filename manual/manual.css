@@ -1,0 +1,336 @@
+@font-face {
+  font-family: "Fusion Pixel";
+  src: url("../assets/fonts/fusion-pixel-12px-proportional-zh_hans.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --ink: #1c1b19;
+  --muted: #5c5a55;
+  --paper: #f7f3e9;
+  --paper-2: #fffdf6;
+  --line: #2b2a27;
+  --faint: #d6d1c4;
+  --red: #9e2a25;
+  --sans: "Microsoft YaHei", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --serif: SimSun, "Songti SC", "Noto Serif SC", "Source Han Serif SC", serif;
+  --kaiti: "KaiTi", "STKaiti", "FangSong", "Noto Serif SC", serif;
+  --mono: "Fusion Pixel", "Cascadia Mono", Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #777;
+  color: var(--ink);
+  font-family: var(--serif);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  margin: 0 auto;
+  padding: 19mm 20mm 19mm;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 14%, rgba(255,255,255,.55), transparent 34%),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.013) 0, rgba(0,0,0,.013) .3mm, transparent .3mm, transparent 1.2mm),
+    var(--paper);
+  page-break-after: always;
+  break-after: page;
+}
+.page:last-child { page-break-after: auto; break-after: auto; }
+
+.watermark {
+  position: absolute;
+  top: 34mm;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 39pt;
+  font-weight: 800;
+  letter-spacing: .03em;
+  color: rgba(55, 51, 43, .065);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.page > :not(.watermark):not(footer) { position: relative; z-index: 1; }
+
+h1, h2, h3, p, ul, ol, pre { margin-top: 0; }
+
+h1 {
+  margin: 0 0 7mm;
+  padding-bottom: 2.4mm;
+  border-bottom: 1.4pt solid var(--line);
+  font-family: var(--sans);
+  font-size: 18.5pt;
+  line-height: 1.25;
+  letter-spacing: .045em;
+  text-align: center;
+  font-weight: 800;
+}
+
+h2 {
+  margin: 5.8mm 0 2.2mm;
+  font-family: var(--sans);
+  font-size: 12.6pt;
+  line-height: 1.35;
+  font-weight: 800;
+  letter-spacing: .01em;
+}
+
+h3 {
+  margin: 3.8mm 0 1.2mm;
+  font-family: var(--sans);
+  font-size: 10.5pt;
+  font-weight: 800;
+}
+
+p {
+  margin-bottom: 3.1mm;
+  font-size: 9.45pt;
+  line-height: 1.62;
+  text-align: justify;
+}
+
+p.lead { font-size: 9.8pt; }
+p.small, li.small { font-size: 8.4pt; color: var(--muted); }
+
+ul, ol { margin: 0 0 3mm; padding-left: 5.4mm; }
+li { margin-bottom: 1.25mm; font-size: 9.35pt; line-height: 1.58; }
+
+b, strong { font-weight: 800; }
+.en { font-family: var(--sans); letter-spacing: .02em; }
+
+.note {
+  margin: 4.2mm 0;
+  padding: 3.1mm 4mm;
+  border: 1pt solid var(--line);
+  background: rgba(255, 253, 246, .52);
+  box-shadow: inset 0 0 0 .7mm rgba(43, 42, 39, .025);
+}
+.note p:last-child, .note ul:last-child { margin-bottom: 0; }
+.note-title { font-family: var(--sans); font-size: 8.7pt; font-weight: 800; letter-spacing: .06em; }
+
+.transnote {
+  margin-top: 6mm;
+  padding-top: 2.4mm;
+  border-top: .7pt solid var(--faint);
+  color: var(--muted);
+  font-size: 8.1pt;
+  line-height: 1.55;
+}
+
+.spec {
+  display: grid;
+  grid-template-columns: 27mm 1fr;
+  gap: 1.2mm 3mm;
+  margin: 2.4mm 0 3mm;
+  font-size: 9.2pt;
+  line-height: 1.55;
+}
+.spec dt { font-family: var(--sans); font-weight: 800; }
+.spec dd { margin: 0; }
+
+pre {
+  margin: 2.2mm 0 3.2mm;
+  padding: 2.5mm 3.2mm;
+  background: var(--paper-2);
+  border: .65pt solid #aaa79e;
+  border-radius: .7mm;
+  font-family: var(--mono);
+  font-size: 7.7pt;
+  line-height: 1.58;
+  overflow: hidden;
+  white-space: pre;
+}
+code, kbd { font-family: var(--mono); font-size: .93em; }
+kbd {
+  display: inline-block;
+  min-width: 7mm;
+  padding: .25mm 1.25mm;
+  border: .6pt solid #8d897e;
+  border-bottom-width: 1.1pt;
+  border-radius: .7mm;
+  background: #fffdf7;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.example-grid {
+  display: grid;
+  grid-template-columns: 53mm 1fr;
+  gap: 1mm 3mm;
+  margin: 1.6mm 0 3mm;
+  font-size: 9.1pt;
+  line-height: 1.55;
+}
+.example-grid .code, .example-grid .explain { font-family: var(--mono); }
+.example-grid .explain { font-family: var(--serif); }
+.example-grid .rowline { display: block; border-bottom: .5pt dotted rgba(60,55,45,.23); padding-bottom: .8mm; }
+
+.shortcut-table, .ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2.4mm 0 4mm;
+  font-size: 9.05pt;
+  line-height: 1.5;
+}
+.shortcut-table th, .shortcut-table td, .ref-table th, .ref-table td {
+  padding: 1.55mm 2.1mm;
+  border-bottom: .55pt solid #c9c4b7;
+  vertical-align: top;
+  text-align: left;
+}
+.shortcut-table th, .ref-table th {
+  font-family: var(--sans);
+  font-size: 8.4pt;
+  font-weight: 800;
+  letter-spacing: .05em;
+  background: rgba(43,42,39,.065);
+  border-bottom: .9pt solid var(--line);
+}
+.shortcut-table td:first-child { width: 33mm; font-family: var(--mono); font-size: 8.2pt; white-space: nowrap; }
+.ref-table td:first-child { width: 16mm; font-family: var(--mono); font-weight: 700; }
+.ref-table td:nth-child(2) { width: 54mm; font-family: var(--mono); font-size: 8.1pt; }
+.ref-table tr:nth-child(even) td { background: rgba(255,253,247,.45); }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.two-col p, .two-col li { font-size: 9.05pt; }
+
+.todo {
+  position: relative;
+  margin-top: 8mm;
+  margin-left: 65mm;
+  padding: 4mm 5mm 3mm;
+  transform: rotate(-2.2deg);
+  border-top: 1.1pt solid var(--ink);
+  border-bottom: .5pt solid var(--ink);
+  font-family: var(--kaiti);
+  font-size: 11pt;
+  line-height: 1.55;
+  background: rgba(255,255,255,.28);
+}
+.todo .todo-title { font-family: var(--sans); font-weight: 800; font-size: 11.5pt; letter-spacing: .2em; margin-bottom: 2mm; border-bottom: 1pt solid var(--ink); display: inline-block; }
+.todo .strike { text-decoration: line-through; text-decoration-thickness: 1.1pt; color: #55524c; }
+
+.cover { padding-top: 23mm; text-align: center; }
+.cover-kicker { font-family: var(--sans); font-size: 8.2pt; letter-spacing: .22em; color: var(--muted); margin-bottom: 14mm; text-transform: uppercase; }
+.cover-title {
+  font-family: var(--sans);
+  font-size: 70pt;
+  font-weight: 900;
+  line-height: .95;
+  letter-spacing: .02em;
+  color: transparent;
+  -webkit-text-stroke: 1.45pt var(--ink);
+  text-shadow: .5pt .5pt 0 rgba(28,27,25,.12);
+  margin-bottom: 5mm;
+}
+.cover-sub { font-family: var(--sans); font-size: 13.6pt; font-weight: 800; letter-spacing: .085em; }
+.cover-cn { margin-top: 3mm; font-family: var(--sans); font-size: 12.3pt; font-weight: 700; letter-spacing: .12em; }
+.cover-edition { display: inline-block; margin-top: 5mm; padding: 1.1mm 3.5mm; border: .65pt solid var(--red); color: var(--red); font-family: var(--sans); font-size: 8.2pt; letter-spacing: .16em; font-weight: 700; }
+.cover-rule { width: 70%; height: 0; margin: 7mm auto 7mm; border-top: .9pt solid var(--ink); position: relative; }
+.cover-rule::after { content: ""; position: absolute; left: 0; right: 0; top: 1.2mm; border-top: .45pt solid var(--ink); }
+
+.letter {
+  position: relative;
+  width: 148mm;
+  margin: 0 auto;
+  padding: 7mm 9mm 6mm;
+  text-align: left;
+  font-family: var(--kaiti);
+  font-size: 11.1pt;
+  line-height: 1.7;
+  color: #27241f;
+  background:
+    linear-gradient(135deg, rgba(160,140,105,.095) 0, transparent 21%),
+    linear-gradient(315deg, rgba(160,140,105,.10) 0, transparent 21%),
+    var(--paper-2);
+  border: .65pt solid #c9c0ac;
+  box-shadow: 0 1.5mm 4mm rgba(53,45,30,.12);
+  transform: rotate(-.45deg);
+}
+.letter::before, .letter::after {
+  position: absolute;
+  font-family: Georgia, serif;
+  font-size: 27pt;
+  line-height: 1;
+  color: rgba(107, 96, 74, .32);
+}
+.letter::before { content: "❦"; top: 3.4mm; left: 4.5mm; }
+.letter::after { content: "❦"; bottom: 3.4mm; right: 4.5mm; transform: rotate(180deg); }
+.letter p { margin: 0 0 3.3mm; font-size: inherit; line-height: inherit; text-align: left; }
+.letter .salutation { margin-bottom: 4.4mm; font-size: 12.4pt; font-weight: 700; }
+.letter .signature { margin-top: 4mm; padding-right: 19mm; text-align: right; font-size: 11.5pt; line-height: 1.45; }
+.letter .letter-stamp {
+  position: absolute;
+  right: 8mm;
+  bottom: 6mm;
+  width: 13mm;
+  height: 13mm;
+  border: 1.5pt solid rgba(158,42,37,.72);
+  border-radius: 50%;
+  color: rgba(158,42,37,.78);
+  font-family: var(--serif);
+  font-size: 12pt;
+  font-weight: 800;
+  line-height: 12.3mm;
+  text-align: center;
+  transform: rotate(8deg);
+}
+.cover-foot { margin-top: 7mm; font-family: var(--sans); font-size: 7.8pt; color: var(--muted); letter-spacing: .035em; }
+
+footer {
+  position: absolute;
+  left: 20mm;
+  right: 20mm;
+  bottom: 8mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-top: 1.7mm;
+  border-top: .55pt solid rgba(43,42,39,.45);
+  font-family: var(--sans);
+  font-size: 7.1pt;
+  letter-spacing: .055em;
+  color: #605c54;
+  z-index: 2;
+}
+footer .page-number { font-family: var(--mono); font-size: 8pt; color: var(--ink); }
+
+.section-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 7.6mm;
+  height: 7.6mm;
+  margin-right: 2mm;
+  border: .8pt solid var(--ink);
+  border-radius: 50%;
+  font-family: var(--sans);
+  font-size: 8.2pt;
+  font-weight: 800;
+  vertical-align: 1.1mm;
+}
+.section-title { margin-bottom: 2.4mm; }
+
+.rule-soft { border: 0; border-top: .65pt solid #c7c1b3; margin: 5mm 0; }
+.sig { margin-top: 8mm; text-align: right; font-family: var(--sans); font-size: 8.5pt; color: var(--muted); }
+.colophon p { font-size: 9pt; }
+.colophon .fine { font-size: 8.1pt; line-height: 1.6; color: var(--muted); }
+.legal-stamp { display: inline-block; border: .8pt solid var(--red); color: var(--red); padding: 1mm 2.5mm; font-family: var(--sans); font-size: 8pt; font-weight: 700; letter-spacing: .08em; margin-bottom: 4mm; }
+
+@page { size: A4; margin: 0; }
+@media print {
+  html, body { background: #fff; }
+  .page { margin: 0; }
+}

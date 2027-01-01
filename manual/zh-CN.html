@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>TIS-100 参考手册（简体中文非官方版）</title>
+<meta name="author" content="TIS-100 非官方社区汉化">
+<meta name="description" content="《TIS-100》参考手册的简体中文社区译本，独立翻译并重排版。">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<!-- 1 -->
+<section class="page cover">
+  <div class="cover-kicker">Zachtronics Technical Reference · Community Translation</div>
+  <div class="cover-title">TIS-100</div>
+  <div class="cover-sub">TESSELLATED INTELLIGENCE SYSTEM</div>
+  <div class="cover-cn">栅格智能系统 · 参考手册</div>
+  <div class="cover-edition">非官方简体中文版 · V1.0</div>
+  <div class="cover-rule"></div>
+
+  <div class="letter">
+    <p class="salutation">亲爱的 M——：</p>
+    <p>兰迪叔叔突然离世，我们至今仍难以接受。眼下还在等验尸官说明死因，我们只能尽量撑住。我一直在整理他的遗物，尤其是那些旧电脑。当然，我往车库看了一眼，只觉得那是一堆破烂。等有机会，我会寄几张照片给你。</p>
+    <p>现在寄给你的，是他去世时工作台上摆着的那台机器。也许你能弄明白他一直在做什么。他若知道有人愿意把他的工作完成，一定会很高兴。</p>
+    <p class="signature">爱你的，<br>多丽丝阿姨</p>
+    <div class="letter-stamp">译</div>
+  </div>
+
+  <div class="cover-foot">游戏内“查看文档”按钮会打开同名 PDF · 中文版含指令速查与调试附录</div>
+  <footer><span>TIS-100 参考手册 · 简体中文非官方版</span><span class="page-number">1 / 13</span></footer>
+</section>
+
+<!-- 2 -->
+<section class="page">
+  <div class="watermark">OVERVIEW</div>
+  <h1>概述</h1>
+  <p class="lead">栅格智能系统（Tessellated Intelligence System，简称 TIS）是一种大规模并行计算机架构，由以非均匀方式互联的异构节点组成。它非常适合需要复杂数据流处理的场景，例如自动化金融交易、海量数据采集和民用行为分析。</p>
+
+  <div class="note">
+    <p><span class="note-title">提示</span>　手册中以此类样式出现的注释，用于指出需要特别留意的情形，并引导读者查阅载有更多信息的其他文档。</p>
+  </div>
+
+  <p class="small">本手册假定读者已经具备基本的程序设计概念，但不要求了解特定处理器或汇编语言。书中示例均按 TIS-100 的 4 × 3 节点网格编写；不同游戏关卡会连接不同数量和类型的节点，请以关卡实际布局为准。</p>
+
+  <div class="note">
+    <p><span class="note-title">如何阅读本手册</span></p>
+    <ul>
+      <li><b>需要立刻开始编程？</b>先读第 5–8 页的 T21 寄存器、指令集和示例程序。</li>
+      <li><b>程序卡住不动？</b>第 3 页说明了端口通信为何会阻塞，第 9 页介绍了 T30 栈节点。</li>
+      <li><b>想快速查指令？</b>直接翻到第 12 页的“指令速查表”。</li>
+    </ul>
+  </div>
+
+  <div class="transnote">
+    <b>中文版说明：</b>本手册是社区独立完成的非官方译本，不是 Zachtronics 官方出版物。原版手册及其中的设定、名称与图像版权归 Zachtronics LLC 所有。本译本重新撰写了中文正文，并重新设计了版式；如有歧义，应以游戏实际行为及英文原版手册为准。
+  </div>
+  <footer><span>TIS-100 参考手册 · 简体中文非官方版</span><span class="page-number">2 / 13</span></footer>
+</section>
+
+<!-- 3 -->
+<section class="page">
+  <div class="watermark">SYSTEM ARCHITECTURE</div>
+  <h1>系统架构与组成</h1>
+  <p>栅格智能系统由大量彼此独立、按局部方式连接的节点构成。具体设备上的节点数量与分布，请查阅对应型号的说明。节点大致分为<b>处理节点</b>和<b>存储节点</b>两类，每一类下又可细分为若干型号。</p>
+  <p>通常，每个节点通过端口至多与四个相邻节点相连。端口让节点之间能够传递轻量消息。一次端口通信由相连的两个节点之一发起读或写操作，然后阻塞，直到另一节点完成相应请求。若请求一直无人应答，发起方就无法继续执行下一条指令。</p>
+
+  <div class="note">
+    <p><span class="note-title">提示 · 死锁</span></p>
+    <p>若两个相连的节点同时向对方发起相同的通信命令（同为读或同为写），双方都会等待对方回应，于是陷入死锁并引发硬件故障。</p>
+    <p>若一个节点发出通信命令，却始终得不到对方的响应，它同样会死锁并引发硬件故障。某些型号对此有例外，详见对应节点文档；端口通信的更多技巧，请参阅另行发布的《栅格智能系统最佳实践：节点通信模式》。</p>
+  </div>
+
+  <div class="note">
+    <p><span class="note-title">提示 · 时序与吞吐量</span></p>
+    <p>本文档不说明节点通信或指令执行的时序与吞吐量。这些数值会随型号和硬件版本变化，请查阅对应型号的技术资料。</p>
+  </div>
+
+  <h2>与本游戏的关系</h2>
+  <p>在《TIS-100》中，每个任务给出一个 4 × 3 的节点阵列。阵列里可能包含三种可编程部件：执行整数运算与通信的 <b>T21 基本执行节点</b>、以栈方式存取的 <b>T30 存储节点</b>，以及损坏后无法编程的节点。节点之间只有在阵列中相邻时才有导线连通；编写程序前，先看清每个节点的可用端口。</p>
+  <ul>
+    <li><b>T21：</b>运行本手册第 5–8 页介绍的汇编指令，拥有 ACC、BAK 和四个方向端口。</li>
+    <li><b>T30：</b>通过端口像栈一样压入和弹出整数，容量为 15 个值。</li>
+    <li><b>图像端口：</b>在支持可视化的关卡中，用数值序列控制像素与颜色。</li>
+  </ul>
+  <div class="transnote">译注：T31 随机存取存储器是设定中尚未定型的技术；游戏里的 T31 节点模拟谜题要求你用 T21 与 T30 拼出等价行为。</div>
+  <footer><span>TIS-100 参考手册 · 简体中文非官方版</span><span class="page-number">3 / 13</span></footer>
+</section>
+
+<!-- 4 -->
+<section class="page">
+  <div class="watermark">NODE T20 / T21</div>
+  <h1>节点型号 T20——保留型号</h1>
+  <div class="note">
+    <p><span class="note-title">提示</span></p>
+    <p>此节点型号标识仅用于栅格智能系统的特定型号，不在本文档说明范围内。有关 T20 节点的文档只随包含该节点的系统一同发放。依据法律，未经授权索取说明此节点的文档副本，将被上报国家安全局。</p>
+    <p style="font-family:var(--mono); letter-spacing:.3em; margin-top:3mm;">? ? ?</p>
+  </div>
+
+  <h1 style="margin-top:9mm;">节点型号 T21——基本执行节点</h1>
+  <h2>1. 架构</h2>
+  <p>基本执行节点负责协调栅格智能系统的行为。处理过程可以完全在这个节点内完成，也可以委派给专门的处理节点和存储节点。T21 执行用基本执行节点指令集编写的程序；程序规定要完成的计算与通信操作，从第一条指令开始逐条执行。执行完最后一条指令后，执行位置自动回到第一条，因此 T21 很适合编写连续循环运行的程序。</p>
+  <p>与所有 TIS 节点一样，T21 具有通信端口；此外，它还有一组用于程序执行的寄存器。T21 本身没有额外的数据存储器。若确实需要更多空间，应让其他 T21 或 T30 节点代为保存。</p>
+  <p>所有寄存器保存 <b>-999 到 999（含两端）</b>的整数。寄存器值在硬件中的表示方式由具体实现决定，编写 T21 程序不需要了解它。</p>
+
+  <h2>1-1　ACC</h2>
+  <dl class="spec"><dt>类型</dt><dd>内部寄存器</dd><dt>说明</dt><dd>ACC 是基本执行节点的主要存储寄存器。许多指令把 ACC 当作隐含的源操作数或目标操作数，包括算术指令、条件跳转指令以及端口传送指令。</dd></dl>
+
+  <h2>1-2　BAK</h2>
+  <dl class="spec"><dt>类型</dt><dd>内部寄存器（不可寻址）</dd><dt>说明</dt><dd>BAK 用来暂存 ACC 中的值。它只能通过 SAV 和 SWP 指令访问，不能直接作为源或目标读写。</dd></dl>
+
+  <h2>1-3　NIL</h2>
+  <dl class="spec"><dt>类型</dt><dd>内部寄存器（特殊）</dd><dt>说明</dt><dd>从 NIL 读取总是得到 0；向 NIL 写入没有任何效果。若只想执行某条指令的附带效果、不需要其结果，可以把 NIL 用作目标操作数。</dd></dl>
+  <footer><span>TIS-100 参考手册 · 简体中文非官方版</span><span class="page-number">4 / 13</span></footer>
+</section>
+
+<!-- 5 -->
+<section class="page">
+  <div class="watermark">NODE T21 / ISA</div>
+  <h2 style="margin-top:0;">1-4　LEFT、RIGHT、UP、DOWN</h2>
+  <dl class="spec"><dt>类型</dt><dd>端口</dd><dt>说明</dt><dd>四个通信寄存器 UP、DOWN、LEFT、RIGHT 分别对应基本执行节点与其四个拓扑相邻节点通信的四个端口。硬件中某些端口可能没有连接；对这些端口发出读或写命令会无限期阻塞。请查看节点互连图，确认哪些端口可用。</dd></dl>
+
+  <h2>1-5　ANY</h2>
+  <dl class="spec"><dt>类型</dt><dd>端口（伪端口）</dd><dt>说明</dt><dd>当指令以 ANY 为源时，指令会读取任意端口上最先出现的可用值。当指令以 ANY 为目标时，结果会被发送给该节点上第一个从任意端口读取数据的节点。</dd></dl>
+
+  <h2>1-6　LAST</h2>
+  <dl class="spec"><dt>类型</dt><dd>端口（伪端口）</dd><dt>说明</dt><dd>LAST 表示最近一次使用 ANY 伪端口实际读或写的那个端口；除此之外，它的行为与直接写出该端口名称完全相同。在 LAST 因一次成功的 ANY 读或写而被设置之前，从 LAST 读取或向 LAST 写入属于未定义行为。示例代码见另行发布的《栅格智能系统最佳实践：节点通信模式》。</dd></dl>
+
+  <h2>2. 指令集</h2>
+  <p><code>&lt;SRC&gt;</code> 和 <code>&lt;DST&gt;</code> 参数可以指定端口或内部寄存器。使用端口时，指令会一直阻塞，直到通过该端口相连的节点完成读或写。此外，<code>&lt;SRC&gt;</code> 还可以是 <b>-999 到 999（含两端）</b>之间的字面整数。</p>
+  <p>BAK 不能用作 <code>&lt;SRC&gt;</code> 或 <code>&lt;DST&gt;</code>；它的值只能通过 SAV 和 SWP 访问。</p>
+  <p><code>&lt;LABEL&gt;</code> 是程序中用来指定跳转目标的任意文本名称。</p>
+
+  <h2>2-1　注释</h2>
+  <dl class="spec"><dt>语法</dt><dd><code># 注释文字</code></dd><dt>说明</dt><dd>一行中，从井号（#）开始直到行尾的所有文字都会被忽略。</dd></dl>
+  <div class="note">
+    <p><span class="note-title">提示</span>　若一行以两个井号（##）开头，其后的文字会被当作所在程序的<b>标题</b>，并显示在调试器中，便于快速辨认程序。</p>
+  </div>
+
+  <h2>2-2　标签</h2>
+  <dl class="spec"><dt>语法</dt><dd><code>&lt;LABEL&gt;:</code></dd><dt>说明</dt><dd>标签用来标识跳转指令的目标。以某个标签作为跳转目标时，标签之后的那条指令将成为下一条执行的指令。</dd></dl>
+  <p style="margin-bottom:1.3mm;"><b>示例：</b></p>
+  <div class="example-grid">
+    <div class="code"><span class="rowline">LOOP:</span><span class="rowline">L: MOV 8, ACC</span></div>
+    <div class="explain"><span class="rowline">标签独占一行。</span><span class="rowline">标签与一条指令写在同一行。</span></div>
+  </div>
+  <footer><span>TIS-100 参考手册 · 简体中文非官方版</span><span class="page-number">5 / 13</span></footer>
+</section>
+
+<!-- 6 -->
+<section class="page">
+  <div class="watermark">INSTRUCTION SET</div>
+  <h1>2. 指令集（续）</h1>
+
+  <h2 style="margin-top:0;">2-3　NOP</h2>
+  <dl class="spec"><dt>语法</dt><dd><code>NOP</code></dd><dt>等价写法</dt><dd><code>ADD NIL</code></dd><dt>说明</dt><dd>NOP 是伪指令，不影响节点的内部状态和通信端口；编译器会自动把它转换为 <code>ADD NIL</code>。</dd></dl>
+
+  <h2>2-4　MOV</h2>
+  <dl class="spec"><dt>语法</dt><dd><code>MOV &lt;SRC&gt;, &lt;DST&gt;</code></dd><dt>说明</dt><dd>读取 <code>&lt;SRC&gt;</code> 的值，并将结果写入 <code>&lt;DST&gt;</code>。</dd><dt>示例</dt><dd><code>MOV 8, ACC</code>　把字面值 8 写入 ACC。<br><code>MOV LEFT, RIGHT</code>　从 LEFT 读出值，再写入 RIGHT。<br><code>MOV UP, NIL</code>　从 UP 读出值，然后丢弃。</dd></dl>
+
+  <h2>2-5　SWP</h2>
+  <dl class="spec"><dt>语法</dt><dd><code>SWP</code></dd><dt>说明</dt><dd>交换 ACC 与 BAK 中的值。</dd></dl>
+
+  <h2>2-6　SAV</h2>
+  <dl class="spec"><dt>语法</dt><dd><code>SAV</code></dd><dt>说明</dt><dd>把 ACC 中的值写入 BAK。</dd></dl>
+
+  <h2>2-7　ADD</h2>
+  <dl class="spec"><dt>语法</dt><dd><code>ADD &lt;SRC&gt;</code></dd><dt>说明</dt><dd>把 <code>&lt;SRC&gt;</code> 的值加到 ACC 上，结果存回 ACC。</dd><dt>示例</dt><dd><code>ADD 16</code>　把字面值 16 加到 ACC。<br><code>ADD LEFT</code>　从 LEFT 读取值，然后加到 ACC。</dd></dl>
+
+  <h2>2-8　SUB</h2>
+  <dl class="spec"><dt>语法</dt><dd><code>SUB &lt;SRC&gt;</code></dd><dt>说明</dt><dd>从 ACC 中减去 <code>&lt;SRC&gt;</code> 的值，结果存回 ACC。</dd><dt>示例</dt><dd><code>SUB 16</code>　从 ACC 中减去字面值 16。<br><code>SUB LEFT</code>　从 LEFT 读取值，然后从 ACC 中减去它。</dd></dl>
+
+  <h2>2-9　NEG</h2>
+  <dl class="spec"><dt>语法</dt><dd><code>NEG</code></dd><dt>说明</dt><dd>对 ACC 的值取算术相反数并写回 ACC；0 保持不变。</dd></dl>
+
+  <h2>2-10　JMP</h2>
+  <dl class="spec"><dt>语法</dt><dd><code>JMP &lt;LABEL&gt;</code></dd><dt>说明</dt><dd>无条件跳转到指定标签；接下来执行标签 <code>&lt;LABEL&gt;</code> 后面的指令。</dd></dl>
+
+  <footer><span>TIS-100 参考手册 · 简体中文非官方版</span><span class="page-number">6 / 13</span></footer>
+</section>
+
+<!-- 7 -->
+<section class="page">
+  <div class="watermark">CONTROL FLOW</div>
+  <h1>2. 指令集（续）</h1>
+
+  <h2 style="margin-top:0;">2-11　JEZ</h2>
+  <dl class="spec"><dt>语法</dt><dd><code>JEZ &lt;LABEL&gt;</code></dd><dt>说明</dt><dd>当 ACC 的值等于 0 时，跳转到标签 <code>&lt;LABEL&gt;</code> 后的指令继续执行；否则执行下一条指令。</dd></dl>
+
+  <h2>2-12　JNZ</h2>
+  <dl class="spec"><dt>语法</dt><dd><code>JNZ &lt;LABEL&gt;</code></dd><dt>说明</dt><dd>当 ACC 的值<b>不等于</b> 0 时，跳转到标签 <code>&lt;LABEL&gt;</code> 后的指令继续执行；否则执行下一条指令。</dd></dl>
+
+  <h2>2-13　JGZ</h2>
+  <dl class="spec"><dt>语法</dt><dd><code>JGZ &lt;LABEL&gt;</code></dd><dt>说明</dt><dd>当 ACC 的值<b>大于</b> 0 时，跳转到标签 <code>&lt;LABEL&gt;</code> 后的指令继续执行；否则执行下一条指令。</dd></dl>
+
+  <h2>2-14　JLZ</h2>
+  <dl class="spec"><dt>语法</dt><dd><code>JLZ &lt;LABEL&gt;</code></dd><dt>说明</dt><dd>当 ACC 的值<b>小于</b> 0 时，跳转到标签 <code>&lt;LABEL&gt;</code> 后的指令继续执行；否则执行下一条指令。</dd></dl>
+
+  <h2>2-15　JRO</h2>
+  <dl class="spec"><dt>语法</dt><dd><code>JRO &lt;SRC&gt;</code></dd><dt>说明</dt><dd>无条件跳转。下一条执行的指令，位于以当前指令为基准、偏移量为 <code>&lt;SRC&gt;</code> 的位置。</dd><dt>示例</dt><dd><code>JRO 0</code>　再次执行本指令，效果等同于原地停住。<br><code>JRO -1</code>　跳回上一条指令继续执行。<br><code>JRO 2</code>　跳过下一条指令，转去执行再下一条。<br><code>JRO ACC</code>　以 ACC 中的值作为偏移量进行跳转。</dd></dl>
+
+  <div class="note">
+    <p><span class="note-title">提示</span>　<code>JRO</code> 的偏移以<b>当前指令</b>为 0，而不是以下一条指令为 0。因此 <code>JRO 0</code> 会反复执行自己，<code>JRO 1</code> 才相当于空操作。执行到非法的偏移位置时，不同版本的节点行为不同；在游戏里，写到合法范围之外通常会被截到首条或末条指令。</p>
+  </div>
+
+  <h2>3. 示例程序</h2>
+  <p>下面的程序从 LEFT 端口读取一串数值，把每个值翻倍，再写入 RIGHT 端口。由于 T21 在执行完最后一条指令后会自动返回第一条，程序会持续循环处理后续输入。</p>
+  <pre>MOV LEFT, ACC       # 从 LEFT 读取一个值，存入 ACC
+ADD ACC             # 把 ACC 加到自身，即乘以 2
+MOV ACC, RIGHT      # 把 ACC 的值写入 RIGHT</pre>
+  <p>若输入为 7、-3、0、12，则 RIGHT 会依次输出 14、-6、0、24。注意第三行的 <code>MOV ACC, RIGHT</code> 在 RIGHT 端口阻塞时不会继续，这是正常的同步行为。</p>
+
+  <div class="transnote">编程提示：条件跳转不会消耗 ACC 的值。<code>JEZ</code>、<code>JNZ</code>、<code>JGZ</code>、<code>JLZ</code> 都只是根据 ACC 当前的值决定去向。</div>
+  <footer><span>TIS-100 参考手册 · 简体中文非官方版</span><span class="page-number">7 / 13</span></footer>
+</section>
+
+<!-- 8 -->
+<section class="page">
+  <div class="watermark">EXAMPLE PROGRAMS</div>
+  <h1>3. 示例程序（续）</h1>
+  <p>第二个示例程序从 UP 端口读取一串数值：正数写入 RIGHT，负数写入 LEFT，0 直接丢弃。请留意每次读取之后必须先对 ACC 作出判断，再进行写入；由于写入之后还要回到开头，程序用三个标签组织分支。</p>
+  <pre>START:
+    MOV UP, ACC         # 从 UP 读取一个值，存入 ACC
+    JGZ POSITIVE        # 若 ACC &gt; 0，跳到 POSITIVE
+    JLZ NEGATIVE        # 若 ACC &lt; 0，跳到 NEGATIVE
+    JMP START           # 既不正也不负，说明是 0：丢弃，继续读取
+POSITIVE:
+    MOV ACC, RIGHT      # 把正数写入 RIGHT
+    JMP START           # 回到开头
+NEGATIVE:
+    MOV ACC, LEFT       # 把负数写入 LEFT
+    JMP START           # 回到开头</pre>
+  <div class="example-grid">
+    <div class="code"><span class="rowline">JGZ POSITIVE</span><span class="rowline">JLZ NEGATIVE</span><span class="rowline">JMP START</span></div>
+    <div class="explain"><span class="rowline">大于 0 时进入正数分支。</span><span class="rowline">小于 0 时进入负数分支。</span><span class="rowline">执行到这里，ACC 只能是 0，直接丢弃。</span></div>
+  </div>
+
+  <h2>把示例变成自己的程序</h2>
+  <ul>
+    <li><b>先让数据流动起来。</b>哪怕只是用 <code>MOV UP, DOWN</code> 或 <code>MOV LEFT, RIGHT</code> 直通，也能先观察端口方向和测试数据的节奏。</li>
+    <li><b>记住每个节点都在独立运行。</b>同一个 T21 只按自己的指令顺序执行；需要多个节点协作时，用端口交换数值作为同步点。</li>
+    <li><b>空间也是设计的一部分。</b>一个节点只有少量寄存器和 15 行代码空间。复杂任务要拆给相邻的 T21 或 T30，而不是试图把所有逻辑塞进一个节点。</li>
+  </ul>
+
+  <div class="note">
+    <p><span class="note-title">提示 · 循环与停机</span></p>
+    <p>T21 没有“执行完就停止”的状态。要让程序在完成计算后不再做有用的事，可以让它跳回自身（<code>JMP</code> 到自身所在标签，或用 <code>JRO 0</code>），也可以让它阻塞在没有后续数据的端口上。游戏通关判定的是输出序列，而不是程序是否“结束”。</p>
+  </div>
+  <footer><span>TIS-100 参考手册 · 简体中文非官方版</span><span class="page-number">8 / 13</span></footer>
+</section>
+
+<!-- 9 -->
+<section class="page">
+  <div class="watermark">NODE T30 / T31</div>
+  <h1>节点型号 T30——栈存储节点</h1>
+  <h2>1. 架构</h2>
+  <p>栈存储节点按照一种简单的、基于栈的通信协议，提供对大量数值的读写访问。具体设备中 T30 的容量请查阅对应型号的资料；在《TIS-100》中，每个 T30 节点可保存 <b>15 个值</b>。</p>
+  <h2>2. 通信协议</h2>
+  <p>与 T30 的所有交互都通过端口完成。向 T30 写入一个值，就是把该值压到栈顶；若栈已满，写入会阻塞，直到出现空位。从 T30 读取一个值，就是弹出栈顶并将其返回；若栈为空，读取会阻塞，直到有值可用。</p>
+  <p>T30 通常连接多个其他节点，任何相连节点都可以使用它。对同一个 T30 同时进行读写时，先后顺序没有定义；但每一次单独的通信都会严格遵守上述协议。想从多个节点安全、可预测地使用存储节点，请参阅《栅格智能系统最佳实践：节点通信模式》。</p>
+
+  <h1 style="margin-top:9mm;">节点型号 T31——随机存取存储器节点</h1>
+  <div class="note">
+    <p><span class="note-title">提示</span>　随机存取存储器节点尚未用于标准栅格智能系统设备。感兴趣的读者可以使用模拟器或原型硬件；其规格与行为尚未定型，因此本文档不作说明。</p>
+  </div>
+  <p>游戏中的“T31 节点模拟器”关卡要求你在 T21/T30 组成的阵列上模拟一个简化的随机存取存储器：命令 0 表示“读入下标和数据并存储”，命令 1 表示“读入下标并输出该处的数据”。可用下标为 0 至 7。</p>
+
+  <div class="todo">
+    <div class="todo-title">待办</div>
+    <div>——查清楚是谁把 TIS-100 卖给了旧货商。</div>
+    <div class="strike">——录制信号多路复用器。</div>
+    <div>——找一本关于微优化的技巧书。</div>
+    <div>——核对车牌号。</div>
+  </div>
+  <div class="transnote">译注：方框中的便笺来自原手册第 12 页边上的手写批注，已按原意译出；被划掉的一行是原文已有的删改。</div>
+  <footer><span>TIS-100 参考手册 · 简体中文非官方版</span><span class="page-number">9 / 13</span></footer>
+</section>
+
+<!-- 10 -->
+<section class="page">
+  <div class="watermark">DEBUGGER</div>
+  <h1>内置交互调试器</h1>
+  <h2 style="margin-top:0;">1. 键盘快捷键</h2>
+  <p>内置调试器提供以下键盘快捷键：</p>
+  <table class="shortcut-table">
+    <thead><tr><th>按键</th><th>功能</th></tr></thead>
+    <tbody>
+      <tr><td>Ctrl+Z</td><td>撤销上一次修改</td></tr>
+      <tr><td>Ctrl+Y</td><td>重做上一次撤销的修改</td></tr>
+      <tr><td>Ctrl+X</td><td>剪切选中的文本到剪贴板</td></tr>
+      <tr><td>Ctrl+C</td><td>复制选中的文本到剪贴板</td></tr>
+      <tr><td>Ctrl+V</td><td>粘贴剪贴板中的文本</td></tr>
+      <tr><td>Ctrl+方向键</td><td>导航到相邻的执行节点</td></tr>
+      <tr><td>F1</td><td>查看指令集速查</td></tr>
+      <tr><td>F2</td><td>查看防篡改认证状态</td></tr>
+      <tr><td>F5</td><td>开始运行当前程序</td></tr>
+      <tr><td>F6</td><td>单步执行、暂停或继续当前程序</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. 断点</h2>
+  <p>要设置断点，只需在一行的开头放一个感叹号（<code>!</code>）。设置断点后，程序会在执行那一行之前暂停。这样，你就不必对很长的程序逐条单步，可以直接跳到关心的位置。</p>
+  <pre>MOV LEFT, ACC
+!ADD ACC           # 程序会在执行本行之前暂停
+MOV ACC, DOWN</pre>
+  <div class="note">
+    <p><span class="note-title">提示 · 在游戏里的用法</span></p>
+    <ul>
+      <li>点击行号也可以切换该行的断点；在代码里直接写 <code>!</code> 是另一种设置方式。</li>
+      <li>运行、单步、暂停和重置的具体快捷键可能随游戏版本调整；如果手册与当前版本不一致，以游戏中的操作说明为准。</li>
+      <li>调试时观察每个节点的 ACC、BAK 和端口状态，通常比盯着所有节点同时运行更容易找到阻塞的位置。</li>
+    </ul>
+  </div>
+
+  <h2>3. 防篡改认证</h2>
+  <p>在部分版本中，按 F2 会显示设备的防篡改认证信息。该界面包含设备登记单位与存储校验和一类的设定文字；它属于游戏的复古终端氛围，不影响编程功能。</p>
+  <footer><span>TIS-100 参考手册 · 简体中文非官方版</span><span class="page-number">10 / 13</span></footer>
+</section>
+
+<!-- 11 -->
+<section class="page">
+  <div class="watermark">VISUALIZATION</div>
+  <h1>可视化模块</h1>
+  <h2 style="margin-top:0;">1. 可视化模块的用途</h2>
+  <p>TIS-100 含有一个可视化模块，使程序能够按指令生成并显示图像。要修改模块内容，需要向它发送命令序列。每个序列由起始 <b>X 坐标</b>、起始 <b>Y 坐标</b>、一个或多个颜色值，以及一个结束用的负值（通常为 <code>-1</code>）组成。</p>
+  <p>坐标系从 <b>(0, 0)</b> 开始，该点位于显示区域的左上角；X 向右递增，Y 向下递增。写入颜色值序列时，模块从起始坐标开始依次绘制颜色，直到遇到负值结束符。若绘制到行尾，会自动换到下一行继续。</p>
+
+  <h2>2. 支持的颜色</h2>
+  <ul>
+    <li><b>0：</b>黑色</li>
+    <li><b>1：</b>深灰色</li>
+    <li><b>2：</b>浅灰色</li>
+    <li><b>3：</b>白色</li>
+    <li><b>4：</b>红色</li>
+  </ul>
+
+  <h2>3. 可视化模块的分辨率</h2>
+  <p>标准 TIS-100 可视化模块宽 <b>30 个字符</b>、高 <b>18 个字符</b>；图像通道的数据也正好由 30 × 18 = 540 个颜色值组成。</p>
+  <p>“图像控制台沙盒”使用更大的可视化模块，宽 <b>36 个字符</b>、高 <b>22 个字符</b>；该沙盒可以通过控制台手动发送整数，自由测试坐标和颜色。</p>
+
+  <h2>4. 命令序列示例</h2>
+  <div class="example-grid">
+    <div class="code"><span class="rowline">0,0,3,-1</span><span class="rowline">0,0,4,4,4,4,4,-1</span></div>
+    <div class="explain"><span class="rowline">在显示区左上角画一个白色像素点。</span><span class="rowline">从显示区左上角开始画一条由五个红色像素组成的水平线。</span></div>
+  </div>
+  <p>示例中的 <code>3</code> 表示白色，<code>4</code> 表示红色，<code>-1</code> 结束本次绘制。命令序列可以一次给出很多颜色值；如果长度超过一行，后续颜色会写到下一行。</p>
+
+  <div class="note">
+    <p><span class="note-title">提示 · 输出通道与图像数据</span></p>
+    <p>在图像类关卡中，目标图案会以图像流的形式给出；你的程序通过图像端口输出 540 个颜色值。若关卡同时有普通输出端口，注意不要弄混两类流的编号和顺序。</p>
+  </div>
+  <div class="transnote">译注：本页命令示例按标准 30 × 18 可视模块的颜色编号给出：3 为白色，4 为红色。</div>
+  <footer><span>TIS-100 参考手册 · 简体中文非官方版</span><span class="page-number">11 / 13</span></footer>
+</section>
+
+<!-- 12 -->
+<section class="page">
+  <div class="watermark">QUICK REFERENCE</div>
+  <h1>附录 A　指令速查表</h1>
+  <p>下表汇总 T21 基本执行节点在原手册中的 13 条指令（含伪指令 <code>NOP</code>）。语法中的 <code>&lt;SRC&gt;</code> 可以是端口、ACC 或 -999–999 的字面整数（具体限制见各行）；<code>&lt;DST&gt;</code> 可以是端口、ACC 或 NIL。</p>
+  <table class="ref-table">
+    <thead><tr><th>助记符</th><th>语法</th><th>作用</th></tr></thead>
+    <tbody>
+      <tr><td>NOP</td><td>NOP</td><td>空操作；等价于 <code>ADD NIL</code>。</td></tr>
+      <tr><td>MOV</td><td>MOV &lt;SRC&gt;, &lt;DST&gt;</td><td>读取源，将值写入目标。</td></tr>
+      <tr><td>SWP</td><td>SWP</td><td>交换 ACC 与 BAK 的值。</td></tr>
+      <tr><td>SAV</td><td>SAV</td><td>把 ACC 的值复制到 BAK。</td></tr>
+      <tr><td>ADD</td><td>ADD &lt;SRC&gt;</td><td>ACC ← ACC + 源。</td></tr>
+      <tr><td>SUB</td><td>SUB &lt;SRC&gt;</td><td>ACC ← ACC − 源。</td></tr>
+      <tr><td>NEG</td><td>NEG</td><td>ACC ← −ACC；0 不变。</td></tr>
+      <tr><td>JMP</td><td>JMP &lt;LABEL&gt;</td><td>无条件跳转。</td></tr>
+      <tr><td>JEZ</td><td>JEZ &lt;LABEL&gt;</td><td>ACC = 0 时跳转。</td></tr>
+      <tr><td>JNZ</td><td>JNZ &lt;LABEL&gt;</td><td>ACC ≠ 0 时跳转。</td></tr>
+      <tr><td>JGZ</td><td>JGZ &lt;LABEL&gt;</td><td>ACC &gt; 0 时跳转。</td></tr>
+      <tr><td>JLZ</td><td>JLZ &lt;LABEL&gt;</td><td>ACC &lt; 0 时跳转。</td></tr>
+      <tr><td>JRO</td><td>JRO &lt;SRC&gt;</td><td>按相对当前指令的偏移量跳转。</td></tr>
+    </tbody>
+  </table>
+  <p class="small">说明：<code>NOP</code> 是伪指令，编译后等价于 <code>ADD NIL</code>；其余指令由 T21 硬件直接执行。表格不含仅用于速查的语法占位符。</p>
+
+  <h2>编程约定速记</h2>
+  <div class="two-col">
+    <div>
+      <ul>
+        <li><b>ACC</b>：算术和条件跳转的隐含操作数。</li>
+        <li><b>BAK</b>：仅能通过 <code>SAV</code>、<code>SWP</code> 访问。</li>
+        <li><b>NIL</b>：读得 0，写入无效果。</li>
+        <li><b>端口</b>：读或写会阻塞，直到另一节点完成配对操作。</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li><b>## 标题</b>：双井号注释会作为程序标题显示。</li>
+        <li><b>! 断点</b>：放在行首，在该行执行前暂停。</li>
+        <li><b>JRO 0</b>：原地重复执行当前指令。</li>
+        <li><b>循环</b>：执行到最后一条后自动回到第一条。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="transnote">这张速查表是中文版新增的附录，并非英文原手册中的页面；内容根据本手册前面的章节整理。</div>
+  <footer><span>TIS-100 参考手册 · 简体中文非官方版</span><span class="page-number">12 / 13</span></footer>
+</section>
+
+<!-- 13 -->
+<section class="page colophon">
+  <div class="watermark">APPENDIX / COLOPHON</div>
+  <h1>附录 B　常见错误与版本说明</h1>
+  <h2 style="margin-top:0;">1. 编程与编译提示</h2>
+  <p>游戏中的代码编辑器会实时检查语法。以下是最常见的提示及其含义（中文版已将这些提示翻译为中文）：</p>
+  <table class="shortcut-table">
+    <thead><tr><th>提示</th><th>含义与处理</th></tr></thead>
+    <tbody>
+      <tr><td>标签已经定义</td><td>同一个节点内出现了两个同名标签；给其中一个改名。</td></tr>
+      <tr><td>未定义的标签</td><td>跳转目标不存在；检查大小写和拼写。</td></tr>
+      <tr><td>无效操作码 / 无效寄存器</td><td>指令或寄存器名拼写错误；寄存器只能是 ACC、BAK（仅 SAV/SWP）、NIL 和端口名。</td></tr>
+      <tr><td>操作数过多 / 缺少操作数</td><td>检查逗号、空格和参数个数；<code>MOV</code> 需要源和目标两个操作数。</td></tr>
+      <tr><td>无效表达式</td><td>源参数不是合法端口、寄存器或 -999–999 的整数。</td></tr>
+      <tr><td>编译失败</td><td>先修正编辑器标出的错误；存在编译错误时不能开始模拟。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. 中文版制作说明</h2>
+  <div class="legal-stamp">非官方 · 社区汉化</div>
+  <p>原版《TIS-100》由 Zachtronics 开发并发行。本中文参考手册由社区爱好者独立翻译、重新撰写并重新排版，不是官方出版物，也未获得 Zachtronics 的认可或授权。游戏名称、设定与原始文本的相关权利归其权利人所有。</p>
+  <p>本手册未使用英文原版 PDF 的扫描页面。原文的结构、章节顺序与技术含义是翻译依据；版式、中文行文、速查表、错误说明与译注均由本项目独立完成。中文版在原手册基础上增加了附录 A 与附录 B，并把原第 12 页的手写便笺一并译出。</p>
+
+  <h2>3. 字体与许可</h2>
+  <p>本手册和游戏内嵌字体使用 <b>Fusion Pixel 12px Proportional zh-Hans</b>（缝合像素字体）及其授权文件。该字体以 SIL Open Font License 1.1 发布，允许随软件嵌入和再分发；字体版权归其作者与贡献者所有。字体项目地址：<span class="en">https://github.com/TakWolf/fusion-pixel-font</span>。</p>
+  <p class="fine">SIL Open Font License 允许将字体用于商业或非商业项目，但字体本身不得单独出售；再分发时应保留版权与许可声明。本项目的许可证与第三方声明见仓库中的 NOTICE.md、licenses/ 目录。</p>
+
+  <h2>4. 版本与反馈</h2>
+  <p>中文版版本：<b>v1.0.0</b>。适配的游戏文本版本：TIS-100（Steam 正版安装目录，Unity 5.1.2f1）。译文与术语表会随游戏版本或校对结果更新；若你发现错译、漏译或排版问题，请在项目仓库中提交 issue。</p>
+  <hr class="rule-soft">
+  <p class="fine">免责声明：本项目是一个非官方本地化补丁。请先拥有正版游戏，并遵守所在地法律与 Steam 的服务条款。未经权利人许可，不得将原版游戏文件、原始手册或其他受版权保护的素材作为独立产品再次发布。若 Valve 或 Zachtronics 要求，本项目应停止分发相关衍生内容。</p>
+  <div class="sig">TIS-100 简体中文汉化项目<br>2027 年 1 月</div>
+  <footer><span>TIS-100 参考手册 · 简体中文非官方版</span><span class="page-number">13 / 13</span></footer>
+</section>
+
+</body>
+</html>

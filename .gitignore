@@ -1,0 +1,28 @@
+# ---------------------------------------------------------------------------
+# Original game files: never commit redistributable copies of the base game.
+# These patterns also hide the locally installed (patched) game files.
+# ---------------------------------------------------------------------------
+/tis100.exe
+/steam_api.dll
+/tis100_Data/
+/TIS-100 Reference Manual.pdf
+/CREDITS.txt
+/LICENSE.txt
+
+# Local installer backups and runtime state
+/.tis100-zh/
+
+# Build inputs / working caches / generated artifacts
+/.work/
+/.build/
+/dist/
+
+# Python / editor junk
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.vs/
+.vscode/
+*.swp
+*.tmp

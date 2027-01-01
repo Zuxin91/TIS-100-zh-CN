@@ -1,0 +1,922 @@
+{
+  "levels": [
+    {
+      "id": 0,
+      "code": "00150",
+      "title": {
+        "en": "SELF-TEST DIAGNOSTIC",
+        "zh": "自检诊断"
+      },
+      "goal": {
+        "en": "> READ A VALUE FROM IN.X AND\n  WRITE THE VALUE TO OUT.X\n> READ A VALUE FROM IN.A AND\n  WRITE THE VALUE TO OUT.A",
+        "zh": "> 从 IN.X 读取一个值，\n  并将其写入 OUT.X\n> 从 IN.A 读取一个值，\n  并将其写入 OUT.A"
+      },
+      "journal": {
+        "en": "1C15/SA.64 CAN'T FIND A PEN RIGHT NOW SO I'M JUST GOING TO TAKE NOTES HERE. LOOKS LIKE SHORT TERM STORAGE\n\n05/10/79 -- GOT THIS ONE AT THE SWAP MEET TODAY, FELLA WANTED $450 FOR IT BUT I TALKED HIM DOWN TO $200. GOOD DEAL!!! NO IDEA WHO MAKES THIS THING. NEVER HEARD OF THE TIS SERIES AND THE ARCHITECTURE DOESN'T LOOK LIKE ANYTHING I'VE SEEN BEFORE. ASKED THE GUYS DOWN AT THE [151.N31000 BUT NO JOY.\n\nRANDY HAS A MYSTERY ON HIS HANDS!!",
+        "zh": "1C15/SA.64 手边找不到笔，只好先记在这里。看起来像是短期存储器\n\n05/10/79——今天在旧货交换会上淘到这家伙。那哥们开价 450 美元，我硬是砍到了 200。赚大了！！！完全不知道是谁造的。从没听说过 TIS 系列，这套架构也不像我见过的任何东西。问了 [151.N31000 的那帮人，也没问出个所以然。\n\n兰迪手上有个谜团了！！",
+        "author": "",
+        "assembly_source": "1C15/Sa.64 can't find a pen right now so i'm just going to take notes here. looks like short term storage\n\n05/10/79 -- got this one at the swap meet today, fella wanted $450 for it but I talked him down to $200. good deal!!! no idea who makes this thing. never heard of the TIS series and the architecture doesn't look like anything i've seen before. asked the guys down at the [151.n31000 but no joy.\n\nrandy has a mystery on his hands!!"
+      }
+    },
+    {
+      "id": 1,
+      "code": "10981",
+      "title": {
+        "en": "SIGNAL AMPLIFIER",
+        "zh": "信号放大器"
+      },
+      "goal": {
+        "en": "> READ A VALUE FROM IN.A\n> DOUBLE THE VALUE\n> WRITE THE VALUE TO OUT.A",
+        "zh": "> 从 IN.A 读取一个值\n> 将该值翻倍\n> 将结果写入 OUT.A"
+      },
+      "journal": {
+        "en": "07/18/1979 -- CONTINUES TO BAFFLE....... CHATTED WITH BERNIE AT IBM AND HE SAYS IT SOUNDS LIKE SOMETHING THEY'D 0_N.A COME UP WITH IN THE USSR.. BUT THEN WHY IS THE MANUAL IN ENGLISH??",
+        "zh": "07/18/1979——还是想不通……跟 IBM 的伯尼聊了聊，他说这玩意儿听着像是他们 0_N.A 在苏联会搞出来的东西……可为什么手册是英文的？？",
+        "author": "",
+        "assembly_source": "07/18/1979 -- continues to baffle....... chatted with bernie at IBM and he says it sounds like something they'd 0_n.a come up with in the USSR.. but then why is the manual in English??"
+      }
+    },
+    {
+      "id": 2,
+      "code": "20176",
+      "title": {
+        "en": "DIFFERENTIAL CONVERTER",
+        "zh": "差分转换器"
+      },
+      "goal": {
+        "en": "> READ VALUES FROM IN.A AND IN.B\n> WRITE IN.A - IN.B TO OUT.P\n> WRITE IN.B - IN.A TO OUT.N",
+        "zh": "> 从 IN.A 和 IN.B 读取数值\n> 将 IN.A - IN.B 写入 OUT.P\n> 将 IN.B - IN.A 写入 OUT.N"
+      },
+      "journal": {
+        "en": "07/19/1979 -- INTERESTING. IT LOOKS I.V.D$I.@SI THERE'S SOME KIND OF STATIC MEMORY IN THIS THING. ENCODED SOMETHING OR OTHER.",
+        "zh": "07/19/1979——有意思。看起来 I.V.D$i.@sI 这东西里装着某种静态存储器。里面编码了些什么东西。",
+        "author": "",
+        "assembly_source": "07/19/1979 -- interesting. it looks I.V.D$i.@sI there's some kind of static memory in this thing. encoded something or other."
+      }
+    },
+    {
+      "id": 3,
+      "code": "21340",
+      "title": {
+        "en": "SIGNAL COMPARATOR",
+        "zh": "信号比较器"
+      },
+      "goal": {
+        "en": "> READ A VALUE FROM IN\n> WRITE 1 TO OUT.G IF IN > 0\n> WRITE 1 TO OUT.E IF IN = 0\n> WRITE 1 TO OUT.L IF IN < 0\n> WHEN A 1 IS NOT WRITTEN TO\n  AN OUTPUT, WRITE A 0 INSTEAD",
+        "zh": "> 从 IN 读取一个值\n> 若 IN > 0，向 OUT.G 写入 1\n> 若 IN = 0，向 OUT.E 写入 1\n> 若 IN < 0，向 OUT.L 写入 1\n> 未写入 1 的输出端应写入 0"
+      },
+      "journal": {
+        "en": "09/03/1979 -- FOUND A BLOCK OF STATIC MEMORY. BUT, IT'S IN A PROPRIETARY FORMAT I NEVER SAW BEFORE, CAN'T MAKE HEADS OR TAILS OF IT. OH BROTHER....... THERE'S JUST TOO MANY DIFFERENT KINDS OF MACHINES COMING OUT NOW. AND I LIKE TINKERING WITH THEM AS MUCH AS THE NEXT GUY, BUT WHEN EVERY TOM DICK & MARY IMPLEMENTS THEIR OWN MEMORY ADDRESS SCHEME IT'S ALL I&...+.. .#.D..Z)R..1...`FK.V\n\nI SAY THE BOTTOM'S GOING TO DROP OUT OF THE MICROCOMPUTER MARKET. SOON. MARK MY WORDS.",
+        "zh": "09/03/1979——找到了一块静态存储器。可它用的专有格式我见都没见过，完全摸不着头脑。天哪……现在市面上的机器种类也太多了。我跟其他人一样爱鼓捣这些，可当每个汤姆、迪克和玛丽都要搞一套自己的内存寻址方案时，简直是一团 i&...+.. .#.D..Z)R..1...`FK.V\n\n我跟你说，微型计算机市场马上就要垮了。很快。记住我的话。",
+        "author": "",
+        "assembly_source": "09/03/1979 -- found a block of static memory. BUT, it's in a proprietary format I never saw before, can't make heads or tails of it. oh brother....... there's just too many different kinds of machines coming out now. and i like tinkering with them as much as the next guy, but when every tom dick & Mary implements their own memory address scheme it's all i&...+.. .#.D..Z)R..1...`fk.V\n\ni say the bottom's going to drop out of the microcomputer market. soon. mark my words."
+      }
+    },
+    {
+      "id": 4,
+      "code": "22280",
+      "title": {
+        "en": "SIGNAL MULTIPLEXER",
+        "zh": "信号多路复用器"
+      },
+      "goal": {
+        "en": "> READ VALUES FROM IN.A AND IN.B\n> READ A VALUE FROM IN.S\n> WRITE IN.A WHEN IN.S = -1\n> WRITE IN.B WHEN IN.S = 1\n> WRITE IN.A + IN.B WHEN IN.S = 0",
+        "zh": "> 从 IN.A 和 IN.B 读取数值\n> 从 IN.S 读取选择值\n> 当 IN.S = -1 时写入 IN.A\n> 当 IN.S = 1 时写入 IN.B\n> 当 IN.S = 0 时写入 IN.A + IN.B"
+      },
+      "journal": {
+        "en": "01/31/80 -- I MIGHT HAVE AN IDEA OF WHERE THIS TIS-100 MACHINE CAME FROM. .0 DESCRIBED THE ARCHITECTURE TO FRED AT MOTOROLA AND HE SAYS IT SOUNDS LIKE IT WAS DESIGNED FOR SIGNAL PROCESSING. THAT GOT MY BRAIN GOING....... 0@ GOVERNMENT PROJECT MAYBE, SOMETHING THE CIA COOKED UP TO COMB THROUGH SOVIET RADIO SIGNALS, HUSH HUSH TOP SECRET.FP\n\nMAYBE. COULD I BE IN POSSESSION OF A CLASSIFIED DEVICE? SOMETHING FOR SPOOKS? I MIGHT HAVE TO SIT ON THIS ONE FOR A LITTLE WH9.0.R/.",
+        "zh": "01/31/80——我大概猜到这台 TIS-100 是从哪来的了。把架构讲给摩托罗拉的弗雷德听，他说这听着像是为信号处理设计的。脑子一下就转起来了……0@ 也许是哪个政府项目，中情局弄出来翻查苏联无线电信号的东西，神神秘秘的绝密项目。FP\n\n也许吧。我会不会正拿着一台机密设备？专门给间谍用的？这东西我可能得先搁一阵子，wh9.0.R/。",
+        "author": "",
+        "assembly_source": "01/31/80 -- i might have an idea of where this TIS-100 machine came from. .0 described the architecture to fred at motorola and he says it sounds like it was designed for signal processing. that got my brain going....... 0@ government project maybe, something the CIA cooked up to comb through Soviet radio signals, hush hush top secret.fp\n\nmaybe. could I be in possession of a classified device? something for spooks? I might have to sit on this one for a little wh9.0.R/."
+      }
+    },
+    {
+      "id": 5,
+      "code": "30647",
+      "title": {
+        "en": "SEQUENCE GENERATOR",
+        "zh": "序列生成器"
+      },
+      "goal": {
+        "en": "> SEQUENCES ARE ZERO-TERMINATED\n> READ VALUES FROM IN.A AND IN.B\n> WRITE THE LESSER VALUE TO OUT\n> WRITE THE GREATER VALUE TO OUT\n> WRITE 0 TO END THE SEQUENCE",
+        "zh": "> 序列以 0 结束\n> 从 IN.A 和 IN.B 读取数值\n> 将较小值写入 OUT\n> 将较大值写入 OUT\n> 写入 0 以结束序列"
+      },
+      "journal": {
+        "en": "1994-03-05 -- THE NEW GIRLFRIEND IS ENCOURAGING ME TO GET RID OF THE MICROCOMPUTERS I'VE ACCUMULATED OVER THE YEARS. NOT A BAD IDEA. MOST OF THEM ARE JUST TAKING UP SPACE AND AREN'T DOING ME (OR HER) ANY GOOD. GOING TO WAIT ON THIS ONE THOUGH -- NEVER FOUND OUT WHAT ITS WHOLE DEAL WAS & IF IT TURNS OUT TO BE SOMETHING I WASN'T SUPPOSED TO HAVE I THINK I COULD GET IN TROUBLE.\n\nCLEARED A LITTLE SPACE ON THE WORKBENCH AND HOOKED IT UP. STILL WORKS. BEAUTIFUL. 44.R0 YES IT IS A BEAUTY THIS ONE.",
+        "zh": "1994-03-05——新交的女朋友劝我把这些年在家里攒的微型计算机都处理掉。这主意倒不坏。大多数只是占地方，对我（或她）都没什么好处。不过这一台我还是想再等等——我一直没弄清它到底是怎么回事，要是它真是我不该持有的东西，我怕会惹上麻烦。\n\n在工作台上腾出一点地方，把它接上了电。还能用。真漂亮。44.R0 对，这一台确实漂亮。",
+        "author": "",
+        "assembly_source": "1994-03-05 -- the new girlfriend is encouraging me to get rid of the microcomputers I've accumulated over the years. not a bad idea. most of them are just taking up space and aren't doing me (or her) any good. going to wait on this one though -- never found out what its whole deal was & if it turns out to be something I wasn't supposed to have I think I could get in trouble.\n\ncleared a little space on the workbench and hooked it up. still works. beautiful. 44.R0 yes it is a beauty this one."
+      }
+    },
+    {
+      "id": 6,
+      "code": "31904",
+      "title": {
+        "en": "SEQUENCE COUNTER",
+        "zh": "序列计数器"
+      },
+      "goal": {
+        "en": "> SEQUENCES ARE ZERO-TERMINATED\n> READ A SEQUENCE FROM IN\n> WRITE THE SUM TO OUT.S \n> WRITE THE LENGTH TO OUT.L",
+        "zh": "> 序列以 0 结束\n> 从 IN 读取一个序列\n> 将总和写入 OUT.S\n> 将长度写入 OUT.L"
+      },
+      "journal": {
+        "en": "1994-0.R/CS1.70RW\n\nNO, SHE WONT UNDERSTAND. OF COURSE SHE DOESN'T. WHY WOULD YOU EXPECT HER TO?\n\nJUST KEEP WORKING... I FEEL LIKE I'M LEARNING ABOUT THE PEOPLE BEHIND THIS AND THEIR DESIGN DECISIONS. THE THOUGHTS THAT WENT INTO FIGURING OUT HOW THINGS SHOUL WORK. FR$ THOSE PEOPLE FEEL VERY CLOSE TO ME NOW. LI",
+        "zh": "1994-0.R/CS1.70RW\n\n不，她不会懂的。她当然不懂。你凭什么指望她懂？\n\n继续干活……我觉得自己正在了解它背后的人，以及他们的设计取舍。琢磨事情“本该怎么工作”时的那些念头。FR$ 那些人现在离我很近。LI",
+        "author": "",
+        "assembly_source": "1994-0.R/CS1.70rw\n\nno, she wont understand. of course she doesn't. why would you expect her to?\n\njust keep working... I feel like I'm learning about the people behind this and their design decisions. the thoughts that went into figuring out how things shoul work. fR$ those people feel very close to me now. Li"
+      }
+    },
+    {
+      "id": 7,
+      "code": "32050",
+      "title": {
+        "en": "SIGNAL EDGE DETECTOR",
+        "zh": "信号边沿检测器"
+      },
+      "goal": {
+        "en": "> READ A VALUE FROM IN\n> COMPARE VALUE TO PREVIOUS VALUE\n> WRITE 1 IF CHANGED BY 10 OR MORE\n> IF NOT TRUE, WRITE 0 INSTEAD\n> THE FIRST OUTPUT IS ALWAYS 0",
+        "zh": "> 从 IN 读取一个值\n> 将当前值与上一个值比较\n> 若变化量至少为 10，写入 1\n> 否则写入 0\n> 第一次输出始终为 0"
+      },
+      "journal": {
+        "en": "1994-314630YS AND DAYS AND DAYS... CYCLES AND CYCLES AND56.}O..JUST ONE AFTER ANOTHER. I'M SICK AND TIRED OI1.3 ....$I0.RDO.157..N$.T2.2XOEOPLE WHO DON'T RESPECT ME.\n\nTIME TO PACK IT UP.",
+        "zh": "1994-314630 一天又一天，一天又一天……一个周期接一个周期，56.}O.. 一个接一个。我受够了 OI1.3 ....$I0.RDO.157..N$.T2.2X 那些不尊重我的人。\n\n该收工了。",
+        "author": "",
+        "assembly_source": "1994-314630ys and days and days... cycles and cycles and56.}O..just one after another. I'm sick and tired oi1.3 ....$I0.Rdo.157..n$.t2.2xOeople who don't respect me.\n\ntime to pack it up."
+      }
+    },
+    {
+      "id": 8,
+      "code": "33762",
+      "title": {
+        "en": "INTERRUPT HANDLER",
+        "zh": "中断处理器"
+      },
+      "goal": {
+        "en": "> READ FROM IN.1 THROUGH IN.4\n> WRITE THE INPUT NUMBER WHEN\n  THE VALUE GOES FROM 0 TO 1\n> TWO INTERRUPTS WILL NEVER CHANGE\n  IN THE SAME INPUT CYCLE",
+        "zh": "> 从 IN.1 至 IN.4 读取输入\n> 当某路输入从 0 变为 1 时，\n  写入该路的编号\n> 同一个输入周期内不会有两路\n  同时发生变化"
+      },
+      "journal": {
+        "en": "1994-12-30 -- MY SISTER WAS OVER FOR THE HOLIDAYS, I THINK TO CHECK ON ME. MAKE SURE I HAVENT GONE OFF THE DEEP END. I KNOW I CAUSED SOME WORRY. HER KID SAW ME WORKING HERE AND SUGGESTED I COULD SURF THE WEB FOR TIS-100 SPECS... SO EVEN KIDS ARE ON ABOUT INTERNET, ONLINE, BLAH BLAH BLAH. 0X7\n\nIT'S A RACKET. I DONT CARE ABOUT THE ''INFORMATION SUPERHIGHWAY''. & I NEVER WILL.",
+        "zh": "1994-12-30——姐姐趁假期来看我了，大概是放心不下，想确认我还没彻底疯掉。我知道自己让她担心了。她家孩子看见我在这儿鼓捣，说我可以上网搜搜 TIS-100 的资料……连小孩子都张口闭口互联网、在线什么的，巴拉巴拉。0X7\n\n骗人的把戏。我才不在乎什么“信息高速公路”呢。& 以后也不会在乎。",
+        "author": "",
+        "assembly_source": "1994-12-30 -- my sister was over for the holidays, I think to check on me. make sure i havent gone off the deep end. i know I caused some worry. her kid saw me working here and suggested I could SURF THE WEB for TIS-100 specs... so even kids are on about internet, online, blah blah blah. 0X7\n\nit's a racket. i dont care about the ''information superhighway''. & i never will."
+      }
+    },
+    {
+      "id": 9,
+      "code": "USEG0",
+      "title": {
+        "en": "SIMPLE SANDBOX",
+        "zh": "基础沙盒"
+      },
+      "goal": {
+        "en": "",
+        "zh": "> 向 IN 发送整数\n> 在 OUT 观察程序输出\n> 可自由调试，不计成绩"
+      },
+      "journal": {
+        "en": "",
+        "zh": "",
+        "author": "",
+        "assembly_source": ""
+      }
+    },
+    {
+      "id": 10,
+      "code": "40196",
+      "title": {
+        "en": "SIGNAL PATTERN DETECTOR",
+        "zh": "信号模式检测器"
+      },
+      "goal": {
+        "en": "> READ A VALUE FROM IN\n> LOOK FOR THE PATTERN 0,0,0\n> WRITE 1 WHEN PATTERN IS FOUND\n> IF NOT TRUE, WRITE 0 INSTEAD",
+        "zh": "> 从 IN 读取一个值\n> 查找模式 0,0,0\n> 找到时写入 1\n> 否则写入 0"
+      },
+      "journal": {
+        "en": "2004-07-2/O.1HE53/ E.24622/ING A NOISE FROM THE GARAGE, BUT TURNS OUT IN.3/T IT WAS NOTHI.57.\n\nSO. NOW THAT I HAVE PLENTY OF FREE TIME, I MIGHT AS WELL GET BACK TO THIS. KEEP MY SKILLS SHARP WHILE I LOOK FOR A NEW JOB.",
+        "zh": "2004-07-2/O.1HE53/ E.24622/ 车库那边传来一阵动静，结果发现 IN.3/T 只是虚惊一场。57.\n\n这样也好。既然现在闲得很，不如重新回来研究这玩意儿。找工作的时候也能让手艺不生疏。",
+        "author": "",
+        "assembly_source": "2004-07-2/O.1he53/ E.24622/ing a noise from the garage, but turns out iN.3/T it was nothi.57.\n\nso. now that I have plenty of free time, I might as well get back to this. keep my skills sharp while I look for a new job."
+      }
+    },
+    {
+      "id": 11,
+      "code": "41427",
+      "title": {
+        "en": "SEQUENCE PEAK DETECTOR",
+        "zh": "序列极值检测器"
+      },
+      "goal": {
+        "en": "> SEQUENCES ARE ZERO-TERMINATED\n> READ A SEQUENCE FROM IN\n> WRITE THE MIN VALUE TO OUT.I \n> WRITE THE MAX VALUE TO OUT.A",
+        "zh": "> 序列以 0 结束\n> 从 IN 读取一个序列\n> 将最小值写入 OUT.I\n> 将最大值写入 OUT.A"
+      },
+      "journal": {
+        "en": "2004-08-17 -- I AM GOOD. DAMMIT. JUST AS GOOD NOW AS I EVER WAS... BUT NOBODY WANT TO HIRE OLD WASHED UP RANDY. NOT WHEN ALL THE YOUNG FOLKS STRAIGHT OUT OF SCHOOL WILL WORK 100 HOUR WEEKS FOR NOTHING. 00X7BB.D AND I'M LOUSY AT PROMOTING MYSELF. ALWAYS WAS...... PAUL HAD BILL. WOZ HAD STEVE. I NEVER HAD THAT KIND OF PARTNER./ SOMEONE TO CHAMPION ME.\n\nIT WAS ALWAYS J\n\nJUST ME.",
+        "zh": "2004-08-17——我水平不差。见鬼。跟当年一样好……可没人愿意雇一个又老又过气的兰迪。特别是那些刚出校门的年轻人，一周干 100 个小时都不在乎钱。00X7BB.D 而我偏偏不会推销自己。一直都不会……保罗有比尔，沃兹有史蒂夫，我从来没有那样的搭档。/ 没人替我撑腰。\n\n一直只有 J\n\n只有我自己。",
+        "author": "",
+        "assembly_source": "2004-08-17 -- I am GOOD. dammit. just as good now as I ever was... but nobody want to hire old washed up randy. not when all the young folks straight out of school will work 100 hour weeks for nothing. 00X7BB.D and I'm lousy at promoting myself. always was...... paul had bill. woz had steve. I never had that kind of partner./ someone to champion me.\n\nit was always j\n\njust me."
+      }
+    },
+    {
+      "id": 12,
+      "code": "42656",
+      "title": {
+        "en": "SEQUENCE REVERSER",
+        "zh": "序列逆序器"
+      },
+      "goal": {
+        "en": "> SEQUENCES ARE ZERO-TERMINATED\n> READ A SEQUENCE FROM IN\n> REVERSE THE SEQUENCE\n> WRITE THE SEQUENCE TO OUT",
+        "zh": "> 序列以 0 结束\n> 从 IN 读取一个序列\n> 将该序列逆序排列\n> 将结果写入 OUT"
+      },
+      "journal": {
+        "en": "2004-08-20 -- WHEN I GET INTO A GROOVE WORKING ON THIS MACHINE IT FEELS LIKE I'M IN THE PRESENCE OF ANOTHEBJ.1 57. A BEING THA. ..F. UNDERSTANDS ME. FORGET ALL ABOUT LIFE THAT PAINS ME & DRAGS ME DOWN. I WANT TO BE A TESSELLATED INTELLIGENCE: TAKE INPUTS, PROCESS... TAKE INPUTS, PROCESS... TAK+.H..UTS, PROCESS. \n\nPERCEIVE. UNDERSTAND",
+        "zh": "2004-08-20——当我沉浸在这台机器里时，感觉像是有另一个存在 BJ.1 57. 陪在身边。一个能懂我的存在 THA. ..F.。把生活里那些刺痛我、拖垮我的事全都忘了。我想成为一台栅格智能：接收输入，处理……接收输入，处理……接+.H..入，处理。\n\n感知。理解。",
+        "author": "",
+        "assembly_source": "2004-08-20 -- when I get into a groove working on this machine it feels like i'm in the presence of anothebj.1 57. a being tha. ..f. understands me. forget all about life that pains me & drags me down. I want to be a tessellated intelligence: take inputs, process... take inputs, process... tak+.H..uts, process. \n\nperceive. understand"
+      }
+    },
+    {
+      "id": 13,
+      "code": "43786",
+      "title": {
+        "en": "SIGNAL MULTIPLIER",
+        "zh": "信号乘法器"
+      },
+      "goal": {
+        "en": "> READ VALUES FROM IN.A AND IN.B\n> MULTIPLY THE VALUES\n> WRITE THE PRODUCT TO OUT",
+        "zh": "> 从 IN.A 和 IN.B 读取数值\n> 将两数相乘\n> 将乘积写入 OUT"
+      },
+      "journal": {
+        "en": "2004-08-31 -- AT FIRST I THOUGHT THE TIS-100 WAS ESOTERIC AND STRANGE, BUT THE D0.IGN MAKES SO MUCH SENSE ONCE YOU GET IT . IT'S LIKE IT WAS DESIGNED BY A DIFFERENR KIND OF INTELLIGE.K 0. COMPLETELY DIFFERENT FROM THE COMPUTERS WE KNOW BUT FAMILIAR TOO... IN A WAY. I DON'T BELIEVE IN NEW AGE BUNK BUT IGO.F.CAR HELP BUT HL..NK IT'S ALMOST AS IF KJRI2.9AME FROM A DIQ:. FFO.NIVERSE",
+        "zh": "2004-08-31——起初我觉得 TIS-100 神秘又古怪，可一旦弄懂，它的设计又显得如此合理 D0.IGN。它像是另一种智能设计出来的 DIFFERENR 智能 K 0.。跟我们所知的计算机完全不同，却又莫名熟悉……某种意义上。我不信什么新时代神棍那套，可我 IGO.F.CAR 忍不住觉得，它几乎是来自某个不同的宇宙 KJRI2.9AME DIQ:. FFO.NIVERSE。",
+        "author": "",
+        "assembly_source": "2004-08-31 -- at first i thought the TIS-100 was esoteric and strange, but the d0.ign makes so much sense once you get it . it's like it was designed by a differenr kind of intellige.K 0. completely different from the computers we know but familiar too... in a way. I don't believe in new age bunk but igo.F.caR help but hL..nk it's almost as if KjRi2.9ame from a diq:. ffO.niverse"
+      }
+    },
+    {
+      "id": 14,
+      "code": "USEG1",
+      "title": {
+        "en": "STACK MEMORY SANDBOX",
+        "zh": "栈存储沙盒"
+      },
+      "goal": {
+        "en": "",
+        "zh": "> 通过 IN 测试两个 T30 栈节点\n> OUT 显示最近的输出\n> 可自由调试，不计成绩"
+      },
+      "journal": {
+        "en": "",
+        "zh": "",
+        "author": "",
+        "assembly_source": ""
+      }
+    },
+    {
+      "id": 15,
+      "code": "50370",
+      "title": {
+        "en": "IMAGE TEST PATTERN 1",
+        "zh": "图像测试图案 1"
+      },
+      "goal": {
+        "en": "> FILL THE IMAGE BUFFER WITH THE\n  SPECIFIED TARGET TEST PATTERN",
+        "zh": "> 用指定的目标测试图案\n  填满图像缓冲区"
+      },
+      "journal": {
+        "en": "2005-05-17 -- BACK FROM THE HOSPITAL. GOT A BUNCH OF TESTS DONE, THEY DON'T ./..2.K6.A7E; VYTHING WRONG. STRANGE. I COULD HAVE SWORN I HEARD THOSE VO5AHF/NM.S [X .N6\n\nI BROUGHT THE TIS REFERENCE MANUAL WITH ME TO LOOK AT THE IMAGE PROCESSING PART AGAIN. IT LOOKS LIKE COMPRESSION. MAYBE. STILL CAN'T BELIEVE IT'S FR=.M.7GVSAB0OR. THIS THING WAS WAY AHEAD OF I TS TIME. 0",
+        "zh": "2005-05-17——从医院回来了。做了一堆检查，他们没查出 ./..2.K6.A7E；什么毛病。奇怪。我敢发誓自己听到了那些声音 VO5AHF/NM.S [X .N6\n\n我把 TIS 参考手册也带去了，又翻了翻图像处理那一部分。看起来像是压缩。也许吧。我还是不能相信它是从 FR=.M.7GVSAB0OR 来的。这东西远远领先于它的时代。0",
+        "author": "",
+        "assembly_source": "2005-05-17 -- back from the hospital. got a bunch of tests done, they don't ./..2.k6.a7E; vything wrong. strange. I could have sworn I heard those vo5AHf/NM.s [x .N6\n\nI brought the TIS reference manual with me to look at the image processing part again. it looks like compression. maybe. still can't believe it's fr=.M.7gVSAb0or. this thing was way ahead of i ts time. 0"
+      }
+    },
+    {
+      "id": 16,
+      "code": "51781",
+      "title": {
+        "en": "IMAGE TEST PATTERN 2",
+        "zh": "图像测试图案 2"
+      },
+      "goal": {
+        "en": "> FILL THE IMAGE BUFFER WITH THE\n  SPECIFIED TARGET TEST PATTERN",
+        "zh": "> 用指定的目标测试图案\n  填满图像缓冲区"
+      },
+      "journal": {
+        "en": "2005-0C.9#&&.Q T A DREAM ABOUT A TREMENDOUS CIRCLE OF EYES POINTED INWARD AT THE IST.1.CTEUR OF THE WORLD. V.&.0TRANGER AND STRANGER DREAMS AS I GET OLDER.",
+        "zh": "2005-0C.9#&&.Q 我梦见了无数只眼睛围成巨大的圆圈，一齐望向世界的最中心 IST.1.CTEUR。年纪越大，梦 Z.&.0 越来越古怪。",
+        "author": "",
+        "assembly_source": "2005-0c.9#&&.Q t a dream about a tremendous circle of eyes pointed inward at the ist.1.cteur of the world. v.&.0tranger and stranger dreams as I get older."
+      }
+    },
+    {
+      "id": 17,
+      "code": "52544",
+      "title": {
+        "en": "EXPOSURE MASK VIEWER",
+        "zh": "曝光蒙版查看器"
+      },
+      "goal": {
+        "en": "> READ AN X VALUE FROM IN\n> READ A Y VALUE FROM IN\n> READ A WIDTH VALUE FROM IN\n> READ A HEIGHT VALUE FROM IN\n> DRAW A RECTANGLE OF THAT SIZE\n  AT THE SPECIFIED LOCATION",
+        "zh": "> 从 IN 读取横坐标 X\n> 从 IN 读取纵坐标 Y\n> 从 IN 读取宽度\n> 从 IN 读取高度\n> 在指定位置绘制一个\n  该尺寸的矩形"
+      },
+      "journal": {
+        "en": "YEGF.GBT.OU PROCESS A SIGNAL OF . J\n\nIT IS A BRIDGE DEVICE. PARTLY FROM 7..5.Z/ORLD AND PARTLY FROM THE OTHEG..C.9#&.\n\nDESIG&D TO SEE THE SIGNAL.",
+        "zh": "YEGF.GBT.OU 接收并处理一个 . J 信号。\n\n它是一台桥接设备。一半来自 7..5.Z/ 这个世界，一半来自另一边的 OTHEG..C.9#&。\n\n为观看那个信号而 DESIG&D。",
+        "author": "",
+        "assembly_source": "yeGf.GBt.ou process a signal of . j\n\nit is a bridge device. partly from 7..5.z/orld and partly from the otheg..c.9#&.\n\ndesig&d to see the signal."
+      }
+    },
+    {
+      "id": 18,
+      "code": "53897",
+      "title": {
+        "en": "HISTOGRAM VIEWER",
+        "zh": "直方图查看器"
+      },
+      "goal": {
+        "en": "> READ A VALUE FROM IN\n> DRAW A LINE THAT MANY UNITS\n  LONG TO THE RIGHT OF THE\n  PREVIOUS LINE DRAWN",
+        "zh": "> 从 IN 读取一个柱高\n> 在上一根竖线右侧，绘制\n  长度等于该值的一条竖线"
+      },
+      "journal": {
+        "en": "20THE D0FK..PT LARGE NUMBER OF PERCEIVING DEVICES ARRANGED INTO AN ARRAY VDCOULD BE POIN7.0 TOWARDS SOMETHING AND COLLAPSE ITS./ WAVE G.UNCTION, THUS5Y MAKIA R KNG IT REAL. 0",
+        "zh": "20THE D0FK..PT 大量感知装置排列成阵列 VD，可以一起指向某个目标，并使它的波函数坍缩 ./。于是它被真正制造出来 5Y MAKIA R KNG IT REAL。0",
+        "author": "",
+        "assembly_source": "20the d0fK..pt large number of perceiving devices arranged into an array VDcould be poin7.0 towards something and collapse its./ wave G.unction, thus5y makia r kng it real. 0"
+      }
+    },
+    {
+      "id": 19,
+      "code": "USEG2",
+      "title": {
+        "en": "IMAGE CONSOLE SANDBOX",
+        "zh": "图像控制台沙盒"
+      },
+      "goal": {
+        "en": "",
+        "zh": "> 从 IN 接收整数，向图像端口写入坐标和颜色\n> 在 36 × 22 的画布上自由绘制\n> 可自由调试，不计成绩"
+      },
+      "journal": {
+        "en": "",
+        "zh": "",
+        "author": "",
+        "assembly_source": ""
+      }
+    },
+    {
+      "id": 20,
+      "code": "60099",
+      "title": {
+        "en": "SIGNAL WINDOW FILTER",
+        "zh": "信号窗口滤波器"
+      },
+      "goal": {
+        "en": "> READ VALUES FROM IN\n> WRITE THE SUM OF THE LAST 3\n  VALUES TO OUT.3 AND THE SUM\n  OF THE LAST 5 VALUES TO OUT.5\n> ASSUME PRIOR IN VALUES ARE 0",
+        "zh": "> 从 IN 读取数值\n> 将最近 3 个值之和写入 OUT.3\n> 将最近 5 个值之和写入 OUT.5\n> 假定此前的 IN 值为 0"
+      },
+      "journal": {
+        "en": "YES. THIS MACHINE WAS BUILT TO BE USED ..CF.O9 ..H. IX.OBSERV.MH. OMETHING. NOT JUST ANYTHING, LKHE A CAMERA. SOMETHING SPECIFIC.\n\nITS MEMORY STILL CONTAINS THE LAST THING IT SAW.",
+        "zh": "是的。这台机器就是被造来 ..CF.O9 ..H. IX.OBSERV.MH. 某个东西的。不是什么随便的东西，而像是一台相机，专门观察特定的目标。\n\n它的存储器里，还留着它最后看见的东西。",
+        "author": "",
+        "assembly_source": "yes. this machine was built to be used ..Cf.O9 ..h. ix.observ.mh. omething. not just anything, lkHe a camera. something specific.\n\nits memory still contains the last thing it saw."
+      }
+    },
+    {
+      "id": 21,
+      "code": "61212",
+      "title": {
+        "en": "SIGNAL DIVIDER",
+        "zh": "信号除法器"
+      },
+      "goal": {
+        "en": "> READ VALUES FROM IN.A AND IN.B\n> DIVIDE IN.A BY IN.B\n> WRITE THE QUOTIENT TO OUT.Q\n> WRITE THE REMAINDER TO OUT.R",
+        "zh": "> 从 IN.A 和 IN.B 读取数值\n> 用 IN.A 除以 IN.B\n> 将商写入 OUT.Q\n> 将余数写入 OUT.R"
+      },
+      "journal": {
+        "en": "TO PERCEIVE IS TO TAKE IN. THE PATTERN OF LIGHT BECOMES THE PATTERN ON YOUR RETINA BECOMES U .E. VQM...EIX .LI.M.9Q1ERN IN YOUR BRAIN. SEEING SOMETHING TAKES IT INSIDE OF YOU.",
+        "zh": "感知就是接纳。光的图案变成视网膜上的图案，再变成你大脑中的 U .E. VQM...EIX .LI.M.9Q1 图案。看见一样东西，就是把它带进了你之内。",
+        "author": "",
+        "assembly_source": "to perceive is to take in. the pattern of light becomes the pattern on your retina becomes U .E. vQM...EiX .lI.M.9Q1ern in your brain. seeing something takes it inside of you."
+      }
+    },
+    {
+      "id": 22,
+      "code": "62711",
+      "title": {
+        "en": "SEQUENCE INDEXER",
+        "zh": "序列索引器"
+      },
+      "goal": {
+        "en": "> SEQUENCES ARE ZERO-TERMINATED\n> READ A SEQUENCE FROM IN.V\n> READ INDEX VALUES FROM IN.X\n> LOOK UP INDEX VALUE IN SEQUENCE\n> WRITE INDEXED VALUE TO OUT",
+        "zh": "> 序列以 0 结束\n> 从 IN.V 读取一个序列\n> 从 IN.X 读取下标\n> 在序列中查找该下标对应的值\n> 将该值写入 OUT"
+      },
+      "journal": {
+        "en": "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHE STRUCTURES OF THE PAST PERSIST AND BECOME MEMORY. THAT MEMORY D.VR.M.5OQ. THE PRESENT AGAIN. 8D5.@B.GK K7FGG.ISCOVERED SOMETHING NEW.. XMO7LIECOVERING WHAT WAS LOST.\n\nSOON NOW.",
+        "zh": "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH 过去的结构会留存下来，成为记忆。而记忆 D.VR.M.5OQ. 当下再次出现。8D5.@B.GK K7FGG. 发现了新东西……XMO7LI 重新找回失去的东西。\n\n快了。",
+        "author": "",
+        "assembly_source": "HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHhe structures of the past persist and become memory. that memory D.vR.M.5OQ. the present again. 8d5.@b.Gk k7FGG.iscovered something new.. Xmo7lIecovering what was lost.\n\nsoon now."
+      }
+    },
+    {
+      "id": 23,
+      "code": "63534",
+      "title": {
+        "en": "SEQUENCE SORTER",
+        "zh": "序列排序器"
+      },
+      "goal": {
+        "en": "> SEQUENCES ARE ZERO-TERMINATED\n> READ A SEQUENCE FROM IN\n> SORT THE SEQUENCE\n> WRITE THE SEQUENCE TO OUT",
+        "zh": "> 序列以 0 结束\n> 从 IN 读取一个序列\n> 将该序列升序排序\n> 将结果写入 OUT"
+      },
+      "journal": {
+        "en": "SEEING IS A FORM OF CONTROL. AND IF YOU CAN SEE SOMETHING FOR ITS TRUE ESSENCE, YOU WILL BE.. 6M..3O22RF@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@B/\n\nSO TIRED. EYES NEED REST B",
+        "zh": "看见是一种控制。如果你能看见某样东西的本质，你就会…… 6M..3O22RF@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@B/\n\n太累了。眼睛需要休息 B",
+        "author": "",
+        "assembly_source": "seeing is a form of control. and if you can see something for its true essence, you will be.. 6m..3o22rF@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@B/\n\nso tired. eyes need rest b"
+      }
+    },
+    {
+      "id": 24,
+      "code": "70601",
+      "title": {
+        "en": "STORED IMAGE DECODER",
+        "zh": "存储图像解码器"
+      },
+      "goal": {
+        "en": "> READ A LENGTH VALUE FROM IN\n> READ A COLOR VALUE FROM IN\n> DRAW A LINE OF THAT LENGTH AND\n  COLOR, WRAPPING WHEN THE EDGE\n  OF THE IMAGE IS REACHED",
+        "zh": "> 从 IN 读取长度\n> 从 IN 读取颜色\n> 绘制一条指定长度和颜色的线\n> 到达图像边缘时回到开头继续"
+      },
+      "journal": {
+        "en": "",
+        "zh": "",
+        "author": "",
+        "assembly_source": ""
+      }
+    },
+    {
+      "id": 25,
+      "code": "UNKNOWN",
+      "title": {
+        "en": "D.$A5R.5SRD..",
+        "zh": "损坏的信号"
+      },
+      "goal": {
+        "en": "> CAPTX.E $$..4 38M PROBE.S8G.AL\n> .39X$E NOISE$FR.M $...XL\n> E.$ODE ..ASU4XLENGT4..MA89$F..",
+        "zh": "> 捕@获 $$..4 探?测器信?号$S8G.AL\n> .39X$E 从$噪$声$中$还?原 $...XL\n> 解$码 ..按$长$度$解$码..MA89$F.."
+      },
+      "journal": {
+        "en": "",
+        "zh": "",
+        "author": "",
+        "assembly_source": ""
+      }
+    },
+    {
+      "id": 26,
+      "code": "NEXUS.00.526.6",
+      "title": {
+        "en": "SEQUENCE MERGER",
+        "zh": "序列合并器"
+      },
+      "goal": {
+        "en": "> SEQUENCES ARE ZERO-TERMINATED\n> READ A SORTED SEQUENCE FROM IN.A\n> READ A SORTED SEQUENCE FROM IN.B\n> MERGE THE SEQUENCES INTO A SORTED\n  SEQUENCE AND WRITE IT TO OUT",
+        "zh": "> 序列以 0 结束\n> 从 IN.A 读取一个有序序列\n> 从 IN.B 读取一个有序序列\n> 将两个序列合并为一个有序序列，\n  并写入 OUT"
+      },
+      "journal": {
+        "en": "> HI\n> WHO IS THIS? IS THIS A PRANK?\n> NOT AS FAR AS I CAN TELL\n> HOW? THIS ISN'T HOOKED UP TO ANYTHING\n> NOT SURE - I THINK IT COMMUNICATES WIRELESSLY\n> DON'T BE RIDICULOUS\n> I'M CAROL\n> HI CAROL I'M MOSLEY",
+        "zh": "> 嗨\n> 你是谁？恶作剧吗？\n> 据我所知不是\n> 怎么做到的？这机器什么都没接\n> 不清楚——我觉得它是在无线通信\n> 别荒唐了\n> 我是卡罗尔\n> 嗨，卡罗尔，我是莫斯利",
+        "author": "",
+        "assembly_source": "> HI\n> WHO IS THIS? IS THIS A PRANK?\n> NOT AS FAR AS I CAN TELL\n> HOW? THIS ISN'T HOOKED UP TO ANYTHING\n> NOT SURE - I THINK IT COMMUNICATES WIRELESSLY\n> DON'T BE RIDICULOUS\n> I'M CAROL\n> HI CAROL I'M MOSLEY"
+      }
+    },
+    {
+      "id": 27,
+      "code": "NEXUS.01.874.8",
+      "title": {
+        "en": "INTEGER SERIES CALCULATOR",
+        "zh": "整数数列计算器"
+      },
+      "goal": {
+        "en": "> READ A VALUE FROM IN\n> SUM ALL INTEGERS FROM 1 TO VALUE\n> WRITE SUM TO OUT",
+        "zh": "> 从 IN 读取一个值\n> 求 1 到该值的所有整数之和\n> 将总和写入 OUT"
+      },
+      "journal": {
+        "en": "> WHERE ARE YOU CAROL\n> NORTH CAROLINA. I'M A PROFESSOR\n> I SEE\n> YOU?\n> DENMARK\n> COPENHAGEN?\n> YEAH",
+        "zh": "> 卡罗尔，你在哪儿\n> 北卡罗来纳。我是教授\n> 明白\n> 你呢？\n> 丹麦\n> 哥本哈根？\n> 对",
+        "author": "",
+        "assembly_source": "> WHERE ARE YOU CAROL\n> NORTH CAROLINA. I'M A PROFESSOR\n> I SEE\n> YOU?\n> DENMARK\n> COPENHAGEN?\n> YEAH"
+      }
+    },
+    {
+      "id": 28,
+      "code": "NEXUS.02.981.2",
+      "title": {
+        "en": "SEQUENCE RANGE LIMITER",
+        "zh": "序列范围限制器"
+      },
+      "goal": {
+        "en": "> SEQUENCES ARE ZERO-TERMINATED\n> READ MIN VALUE FROM IN.L\n> READ MAX VALUE FROM IN.H\n> READ SEQUENCE FROM IN\n> WRITE SEQUENCE TO OUT, CLAMPING\n  VALUES BETWEEN MIN AND MAX",
+        "zh": "> 序列以 0 结束\n> 从 IN.L 读取最小值\n> 从 IN.H 读取最大值\n> 从 IN 读取一个序列\n> 将序列写入 OUT，\n  并将每个值限制在最小值与最大值之间"
+      },
+      "journal": {
+        "en": "> I ASSUME YOU ARE USING A TIS-100\n> IS THAT WHAT THESE DO? COMMUNICATE WITHOUT WIRES?\n> NOT SURE. THERE'S NO INFORMATION ON THEM I CAN FIND\n> ME EITHER\n> HOW DID YOU COME UPON YOURS?\n> MY BOSS DIED\n> I'M SORRY",
+        "zh": "> 我猜你也在用 TIS-100\n> 它们就是干这个的？无线通信？\n> 不确定。我找不到任何有关它们的资料\n> 我也找不到\n> 你是怎么得到它的？\n> 我的上司去世了\n> 节哀",
+        "author": "",
+        "assembly_source": "> I ASSUME YOU ARE USING A TIS-100\n> IS THAT WHAT THESE DO? COMMUNICATE WITHOUT WIRES?\n> NOT SURE. THERE'S NO INFORMATION ON THEM I CAN FIND\n> ME EITHER\n> HOW DID YOU COME UPON YOURS?\n> MY BOSS DIED\n> I'M SORRY"
+      }
+    },
+    {
+      "id": 29,
+      "code": "NEXUS.03.176.9",
+      "title": {
+        "en": "SIGNAL ERROR CORRECTOR",
+        "zh": "信号纠错器"
+      },
+      "goal": {
+        "en": "> COPY VALUES FROM IN.A TO OUT.A\n> COPY VALUES FROM IN.B TO OUT.B\n> IF A VALUE IS NEGATIVE, INSTEAD\n  COPY THE VALUE FROM OTHER INPUT\n> IN.A AND IN.B WILL NEVER BE\n  NEGATIVE ON SAME INPUT CYCLE",
+        "zh": "> 将 IN.A 的值复制到 OUT.A\n> 将 IN.B 的值复制到 OUT.B\n> 若某路值为负，则改为复制另一路的值\n> 同一个输入周期内，IN.A 和 IN.B\n  不会同时为负"
+      },
+      "journal": {
+        "en": "> YOUR BOSS HAD A TIS-100?\n> HE WOULDN'T SAY WHERE HE GOT IT\n> I FOUND THIS ONE IN A DUMPSTER\n> WOW\n> I CAN'T FIND REFERENCES TO THEM ANYWHERE.\n  WE MIGHT HAVE THE ONLY TWO IN THE WORLD!",
+        "zh": "> 你上司也有一台 TIS-100？\n> 他不肯说从哪弄来的\n> 我是在垃圾箱里捡到这一台的\n> 哇\n> 我到处都查不到它们的资料。\n  说不定全世界就我们这两台！",
+        "author": "",
+        "assembly_source": "> YOUR BOSS HAD A TIS-100?\n> HE WOULDN'T SAY WHERE HE GOT IT\n> I FOUND THIS ONE IN A DUMPSTER\n> WOW\n> I CAN'T FIND REFERENCES TO THEM ANYWHERE.\n  WE MIGHT HAVE THE ONLY TWO IN THE WORLD!"
+      }
+    },
+    {
+      "id": 30,
+      "code": "NEXUS.04.340.5",
+      "title": {
+        "en": "SUBSEQUENCE EXTRACTOR",
+        "zh": "子序列提取器"
+      },
+      "goal": {
+        "en": "> SEQUENCES ARE ZERO-TERMINATED\n> READ START INDEX FROM IN.I\n> READ END INDEX FROM IN.I\n> READ A SEQUENCE FROM IN.S\n> WRITE SUBSEQUENCE BETWEEN START\n  AND END, INCLUDING BOTH ENDPOINTS",
+        "zh": "> 序列以 0 结束\n> 从 IN.I 读取起始下标\n> 从 IN.I 读取结束下标\n> 从 IN.S 读取一个序列\n> 输出起始下标到结束下标之间的子序列，\n  两端均包含在内"
+      },
+      "journal": {
+        "en": "> SO HOW ARE WE TALKING\n> I DON'T KNOW. MAYBE THERE'S SOME COMMUNICATION\n  PROTOCOL BUILT IN\n> LIKE WHAT? \n> I'VE NEVER HEARD OF A TESSELLATED INTELLIGENCE\n  SYSTEM BEFORE, HAVE YOU?\n> NO\n> WE'RE DEALING WITH UNKNOWNS HERE",
+        "zh": "> 那我们到底是怎么连上的\n> 不知道。也许内置了某种通信\n  协议\n> 比如什么？\n> 我以前从没听说过什么栅格智能\n  系统，你呢？\n> 没有\n> 我们面对的是未知",
+        "author": "",
+        "assembly_source": "> SO HOW ARE WE TALKING\n> I DON'T KNOW. MAYBE THERE'S SOME COMMUNICATION\n  PROTOCOL BUILT IN\n> LIKE WHAT? \n> I'VE NEVER HEARD OF A TESSELLATED INTELLIGENCE\n  SYSTEM BEFORE, HAVE YOU?\n> NO\n> WE'RE DEALING WITH UNKNOWNS HERE"
+      }
+    },
+    {
+      "id": 31,
+      "code": "NEXUS.05.647.1",
+      "title": {
+        "en": "SIGNAL PRESCALER",
+        "zh": "信号预分频器"
+      },
+      "goal": {
+        "en": "> READ A VALUE FROM IN\n> WRITE IN DIVIDED BY 2 TO OUT.2\n> WRITE IN DIVIDED BY 4 TO OUT.4\n> WRITE IN DIVIDED BY 8 TO OUT.8",
+        "zh": "> 从 IN 读取一个值\n> 将该值除以 2，写入 OUT.2\n> 将该值除以 4，写入 OUT.4\n> 将该值除以 8，写入 OUT.8"
+      },
+      "journal": {
+        "en": "> MAYBE THERE'S A SHARED MEMORY SPACE THAT THESE\n  TWO TIS-100 UNITS HAVE\n> I DON’T GET IT\n> NEITHER DO I, BUT HERE WE ARE :)\n> IS THAT CODE?\n> WHAT?\n> :)",
+        "zh": "> 也许这两台 TIS-100 共享着某个\n  内存空间\n> 我不懂\n> 我也不懂，但我们确实连上了 :)\n> 那是代码吗？\n> 什么？\n> :)",
+        "author": "",
+        "assembly_source": "> MAYBE THERE'S A SHARED MEMORY SPACE THAT THESE\n  TWO TIS-100 UNITS HAVE\n> I DON’T GET IT\n> NEITHER DO I, BUT HERE WE ARE :)\n> IS THAT CODE?\n> WHAT?\n> :)"
+      }
+    },
+    {
+      "id": 32,
+      "code": "NEXUS.06.786.0",
+      "title": {
+        "en": "SIGNAL AVERAGER",
+        "zh": "信号平均器"
+      },
+      "goal": {
+        "en": "> READ VALUES FROM IN.A AND IN.B\n> WRITE THE AVERAGE OF IN.A AND\n  IN.B, ROUNDED DOWN, TO OUT",
+        "zh": "> 从 IN.A 和 IN.B 读取数值\n> 求两数的平均值并向下取整\n> 将结果写入 OUT"
+      },
+      "journal": {
+        "en": "> MAYBE IT'S WIFI AND WE'RE JUST NOT SEEING THE SSID\n> WIFI?\n> YEAH LIKE A DARK WIFI OR SOMETHING, THEN OVER THE\n  INTERNET\n> INTERNET?\n> YOU KNOW WHAT I MEAN?\n> NO",
+        "zh": "> 也许是 Wi-Fi，只是我们看不到 SSID\n> Wi-Fi？\n> 对，像是一种“暗 Wi-Fi”之类的东西，\n  然后通过互联网\n> 互联网？\n> 你懂我意思吧？\n> 不懂",
+        "author": "",
+        "assembly_source": "> MAYBE IT'S WIFI AND WE'RE JUST NOT SEEING THE SSID\n> WIFI?\n> YEAH LIKE A DARK WIFI OR SOMETHING, THEN OVER THE\n  INTERNET\n> INTERNET?\n> YOU KNOW WHAT I MEAN?\n> NO"
+      }
+    },
+    {
+      "id": 33,
+      "code": "NEXUS.07.050.0",
+      "title": {
+        "en": "SUBMAXIMUM SELECTOR",
+        "zh": "次大值选择器"
+      },
+      "goal": {
+        "en": "> READ FROM IN.A THROUGH IN.D\n> WRITE SECOND-LARGEST VALUE TO OUT",
+        "zh": "> 从 IN.A 至 IN.D 读取四个值\n> 将第二大的值写入 OUT"
+      },
+      "journal": {
+        "en": "> YOU KNOW THE INTERNET, RIGHT?\n> DON'T PATRONIZE ME. I'M A PHYSICIST\n> SORRY. THE INTERNET?\n> I HAVEN'T HEARD OF IT, IS THAT A RESEARCH PROJECT\n  YOU HAVE IN DENMARK?\n> NO, IT'S LIKE...\n> LIKE WHAT\n> WAIT A MOMENT",
+        "zh": "> 你知道互联网，对吧？\n> 别用这种口气。我是物理学家\n> 抱歉。所以互联网是？\n> 我没听说过，是你们丹麦的\n  研究项目吗？\n> 不，它就像是……\n> 像什么\n> 等一下",
+        "author": "",
+        "assembly_source": "> YOU KNOW THE INTERNET, RIGHT?\n> DON'T PATRONIZE ME. I'M A PHYSICIST\n> SORRY. THE INTERNET?\n> I HAVEN'T HEARD OF IT, IS THAT A RESEARCH PROJECT\n  YOU HAVE IN DENMARK?\n> NO, IT'S LIKE...\n> LIKE WHAT\n> WAIT A MOMENT"
+      }
+    },
+    {
+      "id": 34,
+      "code": "NEXUS.08.633.9",
+      "title": {
+        "en": "DECIMAL DECOMPOSER",
+        "zh": "十进制数分解器"
+      },
+      "goal": {
+        "en": "> READ A VALUE FROM IN\n> WRITE THE HUNDREDS DIGIT TO OUT.X\n> WRITE THE TENS DIGIT TO OUT.Y\n> WRITE THE ONES DIGIT TO OUT.Z",
+        "zh": "> 从 IN 读取一个值\n> 将百位数字写入 OUT.X\n> 将十位数字写入 OUT.Y\n> 将个位数字写入 OUT.Z"
+      },
+      "journal": {
+        "en": "> OKAY, SORRY TO DO THIS. QUESTION: WHAT YEAR IS IT?\n> 1988. WHY?\n> IT'S 2004 HERE\n> OH. ALRIGHT\n> THAT'S A MISTAKE, RIGHT?\n> NOT NECESSARILY. HOW MUCH DO YOU KNOW ABOUT QUANTUM\n  ENTANGLEMENT?",
+        "zh": "> 好，抱歉问这个。问题：现在是哪一年？\n> 1988。怎么了？\n> 我这边是 2004\n> 哦。好吧\n> 你肯定搞错了，对吧？\n> 未必。你对量子纠缠了解多少？",
+        "author": "",
+        "assembly_source": "> OKAY, SORRY TO DO THIS. QUESTION: WHAT YEAR IS IT?\n> 1988. WHY?\n> IT'S 2004 HERE\n> OH. ALRIGHT\n> THAT'S A MISTAKE, RIGHT?\n> NOT NECESSARILY. HOW MUCH DO YOU KNOW ABOUT QUANTUM\n  ENTANGLEMENT?"
+      }
+    },
+    {
+      "id": 35,
+      "code": "NEXUS.09.904.9",
+      "title": {
+        "en": "SEQUENCE MODE CALCULATOR",
+        "zh": "序列众数计算器"
+      },
+      "goal": {
+        "en": "> SEQUENCES ARE ZERO-TERMINATED\n> READ A SEQUENCE FROM IN\n> WRITE MOST COMMON VALUE IN\n  SEQUENCE TO OUT\n> IF TIED, WRITE A 0 INSTEAD",
+        "zh": "> 序列以 0 结束\n> 从 IN 读取一个序列\n> 将序列中出现次数最多的值写入 OUT\n> 若出现次数并列，则写入 0"
+      },
+      "journal": {
+        "en": "> HELLO?\n> HELLO\n> CAROL?\n> RANDY\n> WHAT?\n> THIS IS RANDY",
+        "zh": "> 喂？\n> 喂\n> 卡罗尔？\n> 兰迪\n> 什么？\n> 我是兰迪",
+        "author": "",
+        "assembly_source": "> HELLO?\n> HELLO\n> CAROL?\n> RANDY\n> WHAT?\n> THIS IS RANDY"
+      }
+    },
+    {
+      "id": 36,
+      "code": "NEXUS.10.656.5",
+      "title": {
+        "en": "SEQUENCE NORMALIZER",
+        "zh": "序列归一化器"
+      },
+      "goal": {
+        "en": "> SEQUENCES ARE TERMINATED WITH -1\n> READ A SEQUENCE FROM IN\n> FIND MINIMUM VALUE IN SEQUENCE\n> SUBTRACT THE MINIMUM VALUE FROM\n  EACH VALUE IN SEQUENCE\n> WRITE THE SEQUENCE TO OUT",
+        "zh": "> 序列以 -1 结束\n> 从 IN 读取一个序列\n> 找出序列中的最小值\n> 将序列中每个值减去该最小值\n> 将结果写入 OUT"
+      },
+      "journal": {
+        "en": "> WE SHOULD SIGN OUR NAMES, OTHERWISE THIS IS GOING\n  TO BE A MESS - C\n> GOOD IDEA - M\n> WHO ARE YOU PEOPLE\n> DO YOU HAVE A TIS-100, RANDY? - M\n> I GOT A TIS-100, YAH\n> WHAT YEAR IS IT WHERE YOU ARE? - M\n> I D\n> I DON'T KNOW",
+        "zh": "> 我们该在每句话后面署名，不然会乱成\n  一团 —— C\n> 好主意 —— M\n> 你们到底是谁\n> 兰迪，你有 TIS-100 吗？—— M\n> 我有，怎么\n> 你那边现在是哪一年？—— M\n> 我\n> 我不知道",
+        "author": "",
+        "assembly_source": "> WE SHOULD SIGN OUR NAMES, OTHERWISE THIS IS GOING\n  TO BE A MESS - C\n> GOOD IDEA - M\n> WHO ARE YOU PEOPLE\n> DO YOU HAVE A TIS-100, RANDY? - M\n> I GOT A TIS-100, YAH\n> WHAT YEAR IS IT WHERE YOU ARE? - M\n> I D\n> I DON'T KNOW"
+      }
+    },
+    {
+      "id": 37,
+      "code": "NEXUS.11.711.2",
+      "title": {
+        "en": "IMAGE TEST PATTERN 3",
+        "zh": "图像测试图案 3"
+      },
+      "goal": {
+        "en": "> FILL THE IMAGE BUFFER WITH THE\n  SPECIFIED TARGET TEST PATTERN",
+        "zh": "> 用指定的目标测试图案\n  填满图像缓冲区"
+      },
+      "journal": {
+        "en": "> THEY WERE CREATING A PORTAL\n> WHO DO YOU MEAN, THEY? - M\n> THEY WANT TO TAKE FROM US\n> TAKE WHAT? - M\n> EVERYTHING. TIS-100 IS PART OF A LARGER\n  SYSTEM THEY BUILT\n> BUILT TO TAKE FROM OTHER WORLDS",
+        "zh": "> 它们正在造一个传送门\n> 你说的“它们”是谁？—— M\n> 它们想从我们这里夺走东西\n> 夺走什么？—— M\n> 一切。TIS-100 只是它们建造的\n  更大系统的一部分\n> 那个系统是为了从别的世界掠夺",
+        "author": "",
+        "assembly_source": "> THEY WERE CREATING A PORTAL\n> WHO DO YOU MEAN, THEY? - M\n> THEY WANT TO TAKE FROM US\n> TAKE WHAT? - M\n> EVERYTHING. TIS-100 IS PART OF A LARGER\n  SYSTEM THEY BUILT\n> BUILT TO TAKE FROM OTHER WORLDS"
+      }
+    },
+    {
+      "id": 38,
+      "code": "NEXUS.12.534.4",
+      "title": {
+        "en": "IMAGE TEST PATTERN 4",
+        "zh": "图像测试图案 4"
+      },
+      "goal": {
+        "en": "> FILL THE IMAGE BUFFER WITH THE\n  SPECIFIED TARGET TEST PATTERN",
+        "zh": "> 用指定的目标测试图案\n  填满图像缓冲区"
+      },
+      "journal": {
+        "en": "> A PORTAL MEANING WHAT? LIKE A QUANTUM GATE? - M\n> THAT'S THE ONLY EXPLANATION THAT EVEN STARTS TO\n  MAKE SENSE - C\n> THESE TIS-100 MACHINES MUST BE ENTANGLED, I THINK - C\n> SOMEHOW THEY CAME INTO OUR WORLD FROM A DIFFERENT\n  ONE - C\n> HOW? - M\n> THROUGH THE GATE RANDY WAS TALKING ABOUT - C\n> RANDY, YOU THERE?",
+        "zh": "> 传送门？你是说量子门吗？—— M\n> 这是唯一能勉强讲得通的解释 —— C\n> 我觉得这些 TIS-100 机器一定是纠缠态 —— C\n> 不知怎么的，它们从另一个世界\n  来到了我们这里 —— C\n> 怎么来的？—— M\n> 通过兰迪说的那扇门 —— C\n> 兰迪，你还在吗？",
+        "author": "",
+        "assembly_source": "> A PORTAL MEANING WHAT? LIKE A QUANTUM GATE? - M\n> THAT'S THE ONLY EXPLANATION THAT EVEN STARTS TO\n  MAKE SENSE - C\n> THESE TIS-100 MACHINES MUST BE ENTANGLED, I THINK - C\n> SOMEHOW THEY CAME INTO OUR WORLD FROM A DIFFERENT\n  ONE - C\n> HOW? - M\n> THROUGH THE GATE RANDY WAS TALKING ABOUT - C\n> RANDY, YOU THERE?"
+      }
+    },
+    {
+      "id": 39,
+      "code": "NEXUS.13.370.9",
+      "title": {
+        "en": "SPATIAL PATH VIEWER",
+        "zh": "空间路径查看器"
+      },
+      "goal": {
+        "en": "> START AT UPPER-LEFT OF SCREEN\n> READ ANGLE IN DEGREES FROM IN\n> READ LENGTH FROM IN\n> DRAW LINE SEGMENT WITH SPECIFIED\n  ANGLE AND LENGTH",
+        "zh": "> 从屏幕左上角出发\n> 从 IN 读取角度（单位为度）\n> 从 IN 读取长度\n> 按指定角度和长度绘制线段"
+      },
+      "journal": {
+        "en": "> I DON'T KNOW WHERE RANDY WENT, BUT I THINK I GOT IT.\n  BY USING TIS-100S AS A TOOL FOR OBSERVATION, SOME\n  OTHER WORLD WAS COLLAPSING THE WAVE FUNCTIONS OF\n  QUANTUM SUPERPOSITIONS, AND ENTANGLING ENOUGH MATTER\n  TO OPEN GATES TO PARALLEL WORLDS. I SKIPPED A FEW\n  STEPS THERE, BUT YOU FOLLOW, YES?\n> NOT REALLY\n> FUNNILY ENOUGH, MOSLEY, YOU ARE IN COPENHAGEN\n> HUH?\n> NEVER MIND. DON'T WORRY ABOUT IT",
+        "zh": "> 我不知道兰迪去哪了，但我想我明白了。\n  把 TIS-100 当作观测工具后，某个别的\n  世界正在使量子叠加态的波函数坍缩，\n  并纠缠足够多的物质，从而打开通往\n  平行世界的门。中间我省略了几步，\n  但你们能跟上，对吧？\n> 并不能\n> 有意思的是，莫斯利，你其实在哥本哈根\n> 啊？\n> 没什么。别在意",
+        "author": "",
+        "assembly_source": "> I DON'T KNOW WHERE RANDY WENT, BUT I THINK I GOT IT.\n  BY USING TIS-100S AS A TOOL FOR OBSERVATION, SOME\n  OTHER WORLD WAS COLLAPSING THE WAVE FUNCTIONS OF\n  QUANTUM SUPERPOSITIONS, AND ENTANGLING ENOUGH MATTER\n  TO OPEN GATES TO PARALLEL WORLDS. I SKIPPED A FEW\n  STEPS THERE, BUT YOU FOLLOW, YES?\n> NOT REALLY\n> FUNNILY ENOUGH, MOSLEY, YOU ARE IN COPENHAGEN\n> HUH?\n> NEVER MIND. DON'T WORRY ABOUT IT"
+      }
+    },
+    {
+      "id": 40,
+      "code": "NEXUS.14.781.3",
+      "title": {
+        "en": "CHARACTER TERMINAL",
+        "zh": "字符终端"
+      },
+      "goal": {
+        "en": "> READ A CHARACTER CODE FROM IN\n> IF 0, START A NEW LINE\n> IF NOT, PRINT THE CHARACTER",
+        "zh": "> 从 IN 读取字符编码\n> 若为 0，则另起一行\n> 否则输出该字符"
+      },
+      "journal": {
+        "en": "> SUPPOSE THERE'S A WORLD SIMILAR TO OUR OWN,\n  EXCEPT WITH QUANTUM TECHNOLOGY AT THEIR DISPOSAL\n> HAHA, THIS IS LIKE SLIDERS\n> LIKE WHAT?\n> SLIDERS, IT'S A TV SHOW. IT COMES ON LATER, IN THE\n  90S. IT'S ABOUT PARALLEL UNIVERSES.\n> OH, COOL\n> NOT REALLY",
+        "zh": "> 假设有一个和我们的世界相似的地方，\n  只不过量子技术已经能被它们随意使用\n> 哈哈，这简直像《Sliders》\n> 像什么？\n> Sliders，一部电视剧。九十年代后期\n  播的，讲平行宇宙。\n> 哦，酷\n> 也没那么酷",
+        "author": "",
+        "assembly_source": "> SUPPOSE THERE'S A WORLD SIMILAR TO OUR OWN,\n  EXCEPT WITH QUANTUM TECHNOLOGY AT THEIR DISPOSAL\n> HAHA, THIS IS LIKE SLIDERS\n> LIKE WHAT?\n> SLIDERS, IT'S A TV SHOW. IT COMES ON LATER, IN THE\n  90S. IT'S ABOUT PARALLEL UNIVERSES.\n> OH, COOL\n> NOT REALLY"
+      }
+    },
+    {
+      "id": 41,
+      "code": "NEXUS.15.897.9",
+      "title": {
+        "en": "BACK-REFERENCE REIFIER",
+        "zh": "回溯引用器"
+      },
+      "goal": {
+        "en": "> READ A VALUE FROM IN.R\n> IF 0, COPY VALUE FROM IN.A TO OUT\n> IF -1, COPY PREVIOUS IN.A VALUE\n> IF -2, COPY SECOND-TO-LAST IN.A\n  VALUE, AND SO ON\n> MAXIMUM BACK-REFERENCE IS -4",
+        "zh": "> 从 IN.R 读取一个值\n> 若为 0，将 IN.A 的值复制到 OUT\n> 若为 -1，复制上一个 IN.A 值\n> 若为 -2，复制倒数第二个 IN.A 值，\n  依此类推\n> 最多回溯到 -4"
+      },
+      "journal": {
+        "en": "> WE CAN ONLY SPECULATE WHAT SORT OF WORLD IT IS.\n  IF THEY HAVE SOME ABILITY TO CREATE QUANTUM GATES\n  BUT THEIR COMPUTERS ARE LIKE TIS-100, PERHAPS THEY\n  DEVELOPED TO A LATE 70S LEVEL OF TECHNOLOGY, AND\n  SOMEHOW GOT ACCESS TO DEVICES BEYOND THEM\n> ANOTHER GATE TO THEIR OWN WORLD, MAYBE?\n> WE HAVE TO STOP THEM!!!!!\n> RANDY?\n> WE HAVE TO STOP THEM!!",
+        "zh": "> 我们只能猜测那是怎样的世界。如果它们\n  有能力制造量子门，计算机却还像 TIS-100，\n  也许它们的技术只发展到七十年代末的水平，\n  却又以某种方式获得了远超自身的设备\n> 也许是通往它们自己世界的另一扇门？\n> 我们必须阻止它们！！！！！\n> 兰迪？\n> 必须阻止它们！！",
+        "author": "",
+        "assembly_source": "> WE CAN ONLY SPECULATE WHAT SORT OF WORLD IT IS.\n  IF THEY HAVE SOME ABILITY TO CREATE QUANTUM GATES\n  BUT THEIR COMPUTERS ARE LIKE TIS-100, PERHAPS THEY\n  DEVELOPED TO A LATE 70S LEVEL OF TECHNOLOGY, AND\n  SOMEHOW GOT ACCESS TO DEVICES BEYOND THEM\n> ANOTHER GATE TO THEIR OWN WORLD, MAYBE?\n> WE HAVE TO STOP THEM!!!!!\n> RANDY?\n> WE HAVE TO STOP THEM!!"
+      }
+    },
+    {
+      "id": 42,
+      "code": "NEXUS.16.212.8",
+      "title": {
+        "en": "DYNAMIC PATTERN DETECTOR",
+        "zh": "动态模式检测器"
+      },
+      "goal": {
+        "en": "> SEQUENCES ARE ZERO-TERMINATED\n> READ A PATTERN SEQUENCE FROM IN.P\n> READ VALUES FROM IN.S\n> WRITE 1 WHEN PATTERN IS FOUND\n> IF NOT TRUE, WRITE 0 INSTEAD",
+        "zh": "> 序列以 0 结束\n> 从 IN.P 读取模式序列\n> 从 IN.S 读取数值\n> 找到模式时写入 1\n> 否则写入 0"
+      },
+      "journal": {
+        "en": "> THEY PLAN ON TAKING OUR WATER, OIL, TREES,\n  EVERYTHING. SIPHON IT BACK TO THEIR WORLD THROUGH\n  THE GATE. THEY'VE DONE IT BEFORE AND WE'RE NEXT!!!!\n> RANDY, HOW DO YOU KNOW THIS?\n> I CAN SEE THEM. I'M WATCHING THEM RIGHT NOW\n> OH... OH NO.\n> WHAT?\n> THIS IS BAD. I THINK THIS MEANS WE'RE ENTANGLED TOO",
+        "zh": "> 它们打算夺走我们的水、石油、树木，\n  一切。通过那扇门把它们的世界抽回去。\n  以前就这么干过，这次轮到我们了！！！！\n> 兰迪，你怎么知道？\n> 我能看见它们。我现在就在看着它们\n> 哦……不。\n> 怎么了？\n> 大事不好。我想这意味着我们也纠缠上了",
+        "author": "",
+        "assembly_source": "> THEY PLAN ON TAKING OUR WATER, OIL, TREES,\n  EVERYTHING. SIPHON IT BACK TO THEIR WORLD THROUGH\n  THE GATE. THEY'VE DONE IT BEFORE AND WE'RE NEXT!!!!\n> RANDY, HOW DO YOU KNOW THIS?\n> I CAN SEE THEM. I'M WATCHING THEM RIGHT NOW\n> OH... OH NO.\n> WHAT?\n> THIS IS BAD. I THINK THIS MEANS WE'RE ENTANGLED TOO"
+      }
+    },
+    {
+      "id": 43,
+      "code": "NEXUS.17.135.0",
+      "title": {
+        "en": "SEQUENCE GAP INTERPOLATOR",
+        "zh": "序列缺项插值器"
+      },
+      "goal": {
+        "en": "> SEQUENCES ARE ZERO-TERMINATED\n> READ A SEQUENCE FROM IN\n> SEQUENCE VALUES ARE CONSECUTIVE\n  BUT UNORDERED, AND ARE MISSING\n  ONE VALUE\n> WRITE THE MISSING VALUE TO OUT",
+        "zh": "> 序列以 0 结束\n> 从 IN 读取一个序列\n> 序列由连续整数组成，但顺序被打乱，\n  且缺少其中一个值\n> 将缺失的值写入 OUT"
+      },
+      "journal": {
+        "en": "> WHAT DO YOU MEAN, WE'RE ENTANGLED?\n> BY USING THE TIS-100S, WE MAY BE BECOMING PART OF\n  THE UNIVERSE THEY CAME FROM\n> FUNNY\n> IT ISN'T FUNNY AT ALL. IT SOUNDS LIKE NOT ONLY IS\n  OUR WORLD IS IN DANGER, WE MAY BE PARTIALLY CAUGHT UP\n  IN SOME KIND OF LIMINAL SPACE BETWEEN WORLDS AS WELL\n> FUNNY",
+        "zh": "> 纠缠上了是什么意思？\n> 使用 TIS-100 的过程，可能正让我们成为\n  它们来自的那个宇宙的一部分\n> 真好笑\n> 一点都不好笑。听起来不只我们的世界\n  有危险，我们自己也可能被部分困在\n  两个世界之间的某种夹缝里\n> 真好笑",
+        "author": "",
+        "assembly_source": "> WHAT DO YOU MEAN, WE'RE ENTANGLED?\n> BY USING THE TIS-100S, WE MAY BE BECOMING PART OF\n  THE UNIVERSE THEY CAME FROM\n> FUNNY\n> IT ISN'T FUNNY AT ALL. IT SOUNDS LIKE NOT ONLY IS\n  OUR WORLD IS IN DANGER, WE MAY BE PARTIALLY CAUGHT UP\n  IN SOME KIND OF LIMINAL SPACE BETWEEN WORLDS AS WELL\n> FUNNY"
+      }
+    },
+    {
+      "id": 44,
+      "code": "NEXUS.18.427.7",
+      "title": {
+        "en": "DECIMAL TO OCTAL CONVERTER",
+        "zh": "十进制转八进制转换器"
+      },
+      "goal": {
+        "en": "> READ A DECIMAL VALUE FROM IN\n> WRITE VALUE IN OCTAL NOTATION\n  (BASE-8) TO OUT",
+        "zh": "> 从 IN 读取一个十进制数\n> 将该数以八进制（基数为 8）\n  写入 OUT"
+      },
+      "journal": {
+        "en": "> OKAY. WE NEED TO KEEP THE GATE OPEN AND TRY TO\n  GET BACK TO OUR WORLD\n> HOW DO WE DO THAT\n> THE GATE ISN'T OPEN YET\n> RANDY?\n> NO GATE\n> OKAY, THEN HOW ARE WE DOING *ANY* OF THIS?\n> HANG ON, LET ME THINK THIS THROUGH. QUANTUM\n  MECHANICS CAN BE COUNTERINTUITIVE\n> YOU DON'T SAY",
+        "zh": "> 好吧。我们得让传送门保持开启，才能试着\n  回到自己的世界\n> 怎么做\n> 门还没开\n> 兰迪？\n> 根本没有门\n> 那我们现在做的这一切到底是怎么回事？\n> 等等，让我理一理。量子力学本来就\n  有悖直觉\n> 你还用说",
+        "author": "",
+        "assembly_source": "> OKAY. WE NEED TO KEEP THE GATE OPEN AND TRY TO\n  GET BACK TO OUR WORLD\n> HOW DO WE DO THAT\n> THE GATE ISN'T OPEN YET\n> RANDY?\n> NO GATE\n> OKAY, THEN HOW ARE WE DOING *ANY* OF THIS?\n> HANG ON, LET ME THINK THIS THROUGH. QUANTUM\n  MECHANICS CAN BE COUNTERINTUITIVE\n> YOU DON'T SAY"
+      }
+    },
+    {
+      "id": 45,
+      "code": "NEXUS.19.762.9",
+      "title": {
+        "en": "PROLONGED SEQUENCE SORTER",
+        "zh": "长序列排序器"
+      },
+      "goal": {
+        "en": "> SEQUENCES ARE TERMINATED WITH -1\n> READ A SEQUENCE FROM IN\n> SORT THE SEQUENCE\n> WRITE THE SEQUENCE TO OUT",
+        "zh": "> 序列以 -1 结束\n> 从 IN 读取一个序列\n> 将序列升序排序\n> 将结果写入 OUT"
+      },
+      "journal": {
+        "en": "> I DON'T FEEL WELL AT ALL\n> CAROL?\n> RANDY?\n> IS THIS BECAUSE I'M PHASING BETWEEN WORLDS\n  OR SOMETHING?\n> UGH, THIS SUCKS",
+        "zh": "> 我浑身难受\n> 卡罗尔？\n> 兰迪？\n> 是不是因为我在不同世界之间\n  来回穿行？\n> 唉，难受死了",
+        "author": "",
+        "assembly_source": "> I DON'T FEEL WELL AT ALL\n> CAROL?\n> RANDY?\n> IS THIS BECAUSE I'M PHASING BETWEEN WORLDS\n  OR SOMETHING?\n> UGH, THIS SUCKS"
+      }
+    },
+    {
+      "id": 46,
+      "code": "NEXUS.20.433.1",
+      "title": {
+        "en": "PRIME FACTOR CALCULATOR",
+        "zh": "质因数计算器"
+      },
+      "goal": {
+        "en": "> SEQUENCES ARE ZERO-TERMINATED\n> READ A VALUE FROM IN\n> WRITE PRIME FACTORS TO OUT AS A\n  SEQUENCE IN ASCENDING ORDER",
+        "zh": "> 序列以 0 结束\n> 从 IN 读取一个值\n> 将质因数按升序排列成序列写入 OUT"
+      },
+      "journal": {
+        "en": "> MAYBE WHAT WE NEED TO DO IS STOP THE GATE FROM\n  OPENING. IF WE REPROGRAM THE TIS-100S, THEY'LL\n  REPORT INCORRECT OBSERVATIONS, AND THE GATE WILL NOT\n  STABILIZE\n> HOW DO WE GET TO THE OTHER TIS-100S? WE ONLY\n  HAVE OURS\n> BUT OURS ARE THEIRS\n> WE SHOULD DELETE AS MUCH CODE AS WE CAN FROM THEM,\n  CORRUPT THEM, MESS THEM UP SO THEY CAN'T BE USED",
+        "zh": "> 也许我们要做的是阻止那扇门打开。\n  只要重新编程 TIS-100，让它们报告错误的\n  观测结果，门就无法稳定下来\n> 可怎么才能改到别的 TIS-100？我们手里\n  只有自己的\n> 但我们的就是它们的\n> 我们应该尽可能删掉这些机器里的代码，\n  破坏它们，把它们弄乱，让它们没法再用",
+        "author": "",
+        "assembly_source": "> MAYBE WHAT WE NEED TO DO IS STOP THE GATE FROM\n  OPENING. IF WE REPROGRAM THE TIS-100S, THEY'LL\n  REPORT INCORRECT OBSERVATIONS, AND THE GATE WILL NOT\n  STABILIZE\n> HOW DO WE GET TO THE OTHER TIS-100S? WE ONLY\n  HAVE OURS\n> BUT OURS ARE THEIRS\n> WE SHOULD DELETE AS MUCH CODE AS WE CAN FROM THEM,\n  CORRUPT THEM, MESS THEM UP SO THEY CAN'T BE USED"
+      }
+    },
+    {
+      "id": 47,
+      "code": "NEXUS.21.601.6",
+      "title": {
+        "en": "SIGNAL EXPONENTIATOR",
+        "zh": "信号乘方器"
+      },
+      "goal": {
+        "en": "> READ VALUES FROM IN.A AND IN.B\n> RAISE IN.A TO THE POWER OF IN.B\n> WRITE RESULT TO OUT",
+        "zh": "> 从 IN.A 和 IN.B 读取数值\n> 求 IN.A 的 IN.B 次幂\n> 将结果写入 OUT"
+      },
+      "journal": {
+        "en": "> I'M REMOVING WHAT I CAN FROM MY TIS-100, BUT I'M\n  NOT SURE HOW THIS IS GOING TO STOP THE GATE\n> WE MIGHT NOT STOP IT FROM HAPPENING, EXACTLY.\n  WE MIGHT STOP IT FROM *HAVING HAPPENED*\n> ARGH\n> YES, IT'S CONFUSING",
+        "zh": "> 我正在尽量删掉我这台 TIS-100 里的东西，\n  但不确定这要怎么阻止那扇门\n> 我们也许不能阻止它发生。准确说，\n  我们也许能阻止它“已经发生”\n> 啊\n> 对，确实很绕",
+        "author": "",
+        "assembly_source": "> I'M REMOVING WHAT I CAN FROM MY TIS-100, BUT I'M\n  NOT SURE HOW THIS IS GOING TO STOP THE GATE\n> WE MIGHT NOT STOP IT FROM HAPPENING, EXACTLY.\n  WE MIGHT STOP IT FROM *HAVING HAPPENED*\n> ARGH\n> YES, IT'S CONFUSING"
+      }
+    },
+    {
+      "id": 48,
+      "code": "NEXUS.22.280.8",
+      "title": {
+        "en": "T20 NODE EMULATOR",
+        "zh": "T20 节点模拟器"
+      },
+      "goal": {
+        "en": "> READ AN INSTRUCTION FROM IN.I\n> IF 0, READ IN.V AND STORE AS 'P'\n> IF 1, READ IN.V AND STORE AS 'Q'\n> IF 2, SWAP VALUES 'P' AND 'Q'\n> IF 3, ADD 'Q' TO STORED VALUE 'P'\n> IF 4, WRITE 'P' TO OUT",
+        "zh": "> 从 IN.I 读取指令\n> 若为 0，从 IN.V 读取值并存入 P\n> 若为 1，从 IN.V 读取值并存入 Q\n> 若为 2，交换 P 和 Q 的值\n> 若为 3，将 Q 加到 P 的存储值中\n> 若为 4，将 P 写入 OUT"
+      },
+      "journal": {
+        "en": "> WHAT'S HAPPENING NOW? CAN ANYONE TELL?\n> RANDY?\n> RANDY?\n> HEY\n> DID WE LOSE HIM?",
+        "zh": "> 现在什么情况？有人看得出吗？\n> 兰迪？\n> 兰迪？\n> 喂\n> 我们和他断线了吗？",
+        "author": "",
+        "assembly_source": "> WHAT'S HAPPENING NOW? CAN ANYONE TELL?\n> RANDY?\n> RANDY?\n> HEY\n> DID WE LOSE HIM?"
+      }
+    },
+    {
+      "id": 49,
+      "code": "NEXUS.23.727.9",
+      "title": {
+        "en": "T31 NODE EMULATOR",
+        "zh": "T31 节点模拟器"
+      },
+      "goal": {
+        "en": "> READ A COMMAND VALUE FROM IN\n> IF 0, READ AN INDEX VALUE (0-7)\n  AND A DATA VALUE; STORE THAT DATA\n  VALUE AT THAT INDEX\n> IF 1, READ AN INDEX VALUE; WRITE\n  THE DATA VALUE AT THAT INDEX",
+        "zh": "> 从 IN 读取命令值\n> 若为 0，读取下标（0-7）和数据值，\n  并将该数据值存入该下标\n> 若为 1，读取下标并写入该下标处\n  的数据值"
+      },
+      "journal": {
+        "en": "> GATE'S OPENING!!!\n> RANDY????\n> GATE IS OPENING!!!!!!\n> THE PLAN DIDN'T WORK?\n> THE GATE MUST BE COMING FROM BEFORE WE TRIED TO\n  STOP IT\n> SO HOW DO WE CHANGE ANYTHING\n> NO, IT'S WORKING\n> HOW?\n> JUST WAIT",
+        "zh": "> 门要开了！！！\n> 兰迪？？？？\n> 门正在打开！！！！！！\n> 计划没成功？\n> 那扇门一定来自我们试图阻止它之前\n> 那我们改了什么\n> 不，起作用了\n> 怎么起的\n> 再等一会儿",
+        "author": "",
+        "assembly_source": "> GATE'S OPENING!!!\n> RANDY????\n> GATE IS OPENING!!!!!!\n> THE PLAN DIDN'T WORK?\n> THE GATE MUST BE COMING FROM BEFORE WE TRIED TO\n  STOP IT\n> SO HOW DO WE CHANGE ANYTHING\n> NO, IT'S WORKING\n> HOW?\n> JUST WAIT"
+      }
+    },
+    {
+      "id": 50,
+      "code": "NEXUS.24.511.7",
+      "title": {
+        "en": "WAVE COLLAPSE SUPERVISOR",
+        "zh": "波函数坍缩监视器"
+      },
+      "goal": {
+        "en": "> READ FROM IN.1 THROUGH IN.4\n> FOR EACH INPUT, ADD THE VALUE TO\n  THE INPUT'S PREVIOUS VALUES\n> WRITE THE INPUT NUMBER WITH THE\n  GREATEST TOTAL SUM TO OUT\n> FOR A TIE, WRITE THE LOWER INPUT",
+        "zh": "> 从 IN.1 至 IN.4 读取输入\n> 将每路输入的值累加到该路之前的累计和中\n> 将累计和最大的一路编号写入 OUT\n> 若累计和相同，写入编号较小的一路"
+      },
+      "journal": {
+        "en": "",
+        "zh": "",
+        "author": "",
+        "assembly_source": ""
+      }
+    }
+  ]
+}

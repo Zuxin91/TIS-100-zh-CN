@@ -1,0 +1,6 @@
+# Only needed to rebuild the localization; end users installing the RELEASE ZIP need none of these.
+UnityPy==1.26.3
+dnfile==0.18.0
+pypdf>=6.0
+fonttools>=4.50
+Pillow>=10
